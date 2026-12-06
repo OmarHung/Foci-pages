@@ -1045,6 +1045,41 @@
   </footer>
 
   <script>
+  /* 廣告來源換 App Store 按鈕的活動代碼與自訂產品頁：
+     /start/?ct=meta-202612-female&ppid=<自訂產品頁 id>#safety
+     （Meta 的「流量」廣告不能直接連 App Store，先連到這頁）。
+     沒帶或格式不對就沿用頁面上的 ct=google-search，Google 搜尋廣告不受影響。 */
+  (function () {
+    var CT_PATTERN = /^[a-z0-9][a-z0-9-]{0,29}$/;
+    var PPID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+    try {
+      // 參數萬一被接在 # 後面（#safety?ct=…）也讀得到
+      var hash = location.hash || '';
+      var at = hash.indexOf('?');
+      var params = new URLSearchParams(location.search.slice(1) + (at === -1 ? '' : '&' + hash.slice(at + 1)));
+      var ct = params.get('ct');
+      var ppid = params.get('ppid');
+      var hasCt = !!ct && CT_PATTERN.test(ct);
+      var hasPpid = !!ppid && PPID_PATTERN.test(ppid);
+      if (hasCt || hasPpid) {
+        document.querySelectorAll('a[href^="https://apps.apple.com/"]').forEach(function (a) {
+          var url = new URL(a.href);
+          if (hasCt) url.searchParams.set('ct', ct);
+          if (hasPpid) url.searchParams.set('ppid', ppid);
+          a.href = url.toString();
+        });
+      }
+      if (at > 1) {
+        var target = document.getElementById(hash.slice(1, at));
+        if (target) target.scrollIntoView();
+      }
+    } catch (err) {
+      // 換不掉就沿用頁面上的連結
+    }
+  })();
+  </script>
+
+  <script>
   (function () {
     var root = document.documentElement;
     root.classList.add('js');
