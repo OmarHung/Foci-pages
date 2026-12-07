@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Foci — 在對的圈子，遇見對的人</title>
   <meta name="description" content="Foci 是以交友圈為核心的交友 App：先加入登山、咖啡、同行業或你住的那一區，在圈子裡認識人。聊天只能傳文字和貼圖，真人認證由專人比對。" />
-  <!-- Google 搜尋廣告的到達頁：不讓搜尋引擎收錄，正式內容以首頁為準；不放人像照片、不裝追蹤碼 -->
+  <!-- Google 搜尋廣告的到達頁：不讓搜尋引擎收錄，正式內容以首頁為準；不放人像照片。
+       只有從 Google 廣告點進來的人才載入 Google 代碼記轉換（見頁尾腳本），隱私權政策第 6 條有寫 -->
   <meta name="robots" content="noindex" />
   <link rel="canonical" href="https://www.foci-app.com/" />
   <meta property="og:type" content="website" />
@@ -1075,6 +1076,39 @@
       }
     } catch (err) {
       // 換不掉就沿用頁面上的連結
+    }
+  })();
+  </script>
+
+  <script>
+  /* Google 廣告轉換：只有從 Google 廣告點進來的人（網址帶 gclid／gbraid／wbraid，
+     或之前點過廣告留下的 _gcl_aw／_gcl_gb Cookie）才載入 Google 代碼，
+     按 App Store 按鈕時記一次「按 App Store 下載按鈕」轉換；其他訪客不載入。
+     代碼的寫法照 Google Ads「設定 Google 代碼」給的（gtm.js?id=AW-…，不另外 config）。
+     按鈕開新分頁（target="_blank"），這頁不會離開，轉換不會來不及送出。 */
+  (function () {
+    var GOOGLE_TAG_ID = 'AW-18617089586';
+    var CONVERSION_SEND_TO = 'AW-18617089586/1Mu_CLW848YdELL8qK1F';
+    var AD_CLICK_PARAM = /[?&](gclid|gbraid|wbraid)=/;
+    var AD_CLICK_COOKIE = /(^|;\s*)_gcl_(aw|gb)=/;
+    try {
+      var isFromGoogleAd = AD_CLICK_PARAM.test(location.search) || AD_CLICK_COOKIE.test(document.cookie);
+      if (!isFromGoogleAd) return;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      // 只記轉換，不讓 Google 拿來做再行銷名單與個人化廣告
+      window.gtag('set', 'allow_ad_personalization_signals', false);
+      window.gtag('js', new Date());
+      var tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtm.js?id=' + GOOGLE_TAG_ID;
+      document.head.appendChild(tag);
+      document.addEventListener('click', function (event) {
+        var link = event.target.closest && event.target.closest('a[href^="https://apps.apple.com/"]');
+        if (link) window.gtag('event', 'conversion', { send_to: CONVERSION_SEND_TO });
+      });
+    } catch (err) {
+      // 代碼出錯不影響頁面和下載按鈕
     }
   })();
   </script>
