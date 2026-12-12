@@ -343,13 +343,8 @@
     }
     .card h2 { font-size: clamp(28px, 2.4vw, 36px); line-height: 1.2; }
     .card-msg p { margin-top: 16px; font-size: 17px; line-height: 1.7; max-width: 28em; }
-    .card-addr { position: relative; padding-top: 8px; }
-    .stamp {
-      position: absolute; right: 0; top: -8px; width: 104px; padding: 8px 8px 6px; background: var(--gold-soft);
-      transform: rotate(4deg); text-align: center; font-family: var(--serif); font-weight: 700; font-size: 14px; color: var(--gold-ink);
-    }
-    .stamp img { width: 88px; height: 88px; margin: 0 auto; }
-    .card-addr ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; max-width: calc(100% - 128px); }
+    .card-addr { padding-top: 8px; }
+    .card-addr ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
     .card-addr a { font-size: 18px; text-decoration: none; transition: color .2s var(--ease); }
     .card-addr a:hover { color: var(--field-deep); text-decoration: underline; text-underline-offset: 4px; }
     .imprint { grid-column: 1 / -1; text-align: center; font-size: 13.5px; color: var(--muted); }
@@ -414,10 +409,6 @@
       .reply-shot { max-width: 220px; aspect-ratio: 720 / 900; }
       .toc ol { grid-template-columns: 1fr; }
       .card { grid-template-columns: 1fr; }
-      .stamp { width: 80px; padding: 6px; font-size: 13px; }
-      .stamp img { width: 68px; height: 68px; }
-      .card-msg { padding-right: 88px; }
-      .card-addr ul { max-width: none; }
       th, td { display: block; width: auto; padding: 0; border: 0; }
       th { padding-top: 12px; white-space: normal; }
       td { padding-bottom: 12px; border-bottom: 1px solid rgba(42, 36, 34, .10); }
@@ -826,10 +817,6 @@
           <p>填碼、達標或體驗券有疑問，來信時附上你的 Foci 暱稱，我們會依伺服器紀錄處理。</p>
         </div>
         <div class="card-addr">
-          <div class="stamp" aria-hidden="true">
-            <img src="/assets/stickers/cat-thanks.png" width="160" height="160" alt="" loading="lazy" />
-            Foci
-          </div>
           <ul>
             <li><a href="mailto:support@foci-app.com">support@foci-app.com</a></li>
             <li><a href="/support/">支援中心</a></li>
