@@ -1158,12 +1158,16 @@
   <script>
   /* Google 廣告轉換：只有從 Google 廣告點進來的人（網址帶 gclid／gbraid／wbraid，
      或之前點過廣告留下的 _gcl_aw／_gcl_gb Cookie）才載入 Google 代碼，
-     按 App Store 按鈕時記一次「按 App Store 下載按鈕」轉換；其他訪客不載入。
+     按 App Store 按鈕記「按 App Store 下載按鈕」轉換、按 Google Play 按鈕記「按 Google Play 下載按鈕」轉換
+     （兩個都是主要轉換，報表可以分開看哪個商店）；其他訪客不載入。
      代碼的寫法照 Google Ads「設定 Google 代碼」給的（gtm.js?id=AW-…，不另外 config）。
      按鈕開新分頁（target="_blank"），這頁不會離開，轉換不會來不及送出。 */
   (function () {
     var GOOGLE_TAG_ID = 'AW-18617089586';
-    var CONVERSION_SEND_TO = 'AW-18617089586/1Mu_CLW848YdELL8qK1F';
+    var CONVERSION_SEND_TO = {
+      'https://apps.apple.com/': 'AW-18617089586/1Mu_CLW848YdELL8qK1F',
+      'https://play.google.com/': 'AW-18617089586/ojd7CPKGgcsdELL8qK1F'
+    };
     var AD_CLICK_PARAM = /[?&](gclid|gbraid|wbraid)=/;
     var AD_CLICK_COOKIE = /(^|;\s*)_gcl_(aw|gb)=/;
     try {
@@ -1180,7 +1184,9 @@
       document.head.appendChild(tag);
       document.addEventListener('click', function (event) {
         var link = event.target.closest && event.target.closest('a[href^="https://apps.apple.com/"], a[href^="https://play.google.com/"]');
-        if (link) window.gtag('event', 'conversion', { send_to: CONVERSION_SEND_TO });
+        if (!link) return;
+        var store = link.href.indexOf('https://play.google.com/') === 0 ? 'https://play.google.com/' : 'https://apps.apple.com/';
+        window.gtag('event', 'conversion', { send_to: CONVERSION_SEND_TO[store] });
       });
     } catch (err) {
       // 代碼出錯不影響頁面和下載按鈕
