@@ -204,7 +204,8 @@
     .ui-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
     .ui-chips span { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; background: #fff; border: 1px solid rgba(42, 36, 34, .12); font-size: 13px; }
     .ui-chips .on { background: #F8EAE4; border-color: rgba(198, 78, 62, .45); color: #A63A2C; font-weight: 600; }
-    .ui-input { margin-top: 12px; min-height: 42px; display: flex; align-items: center; padding: 0 12px; border-radius: 12px; background: #FBF8F4; border: 1px solid rgba(42, 36, 34, .10); font-size: 16px; letter-spacing: 2px; }
+    .ui-field { margin-top: 14px; font-size: 13px; font-weight: 600; color: #6F655F; }
+    .ui-input { margin-top: 6px; min-height: 42px; display: flex; align-items: center; padding: 0 12px; border-radius: 12px; background: #FBF8F4; border: 1px solid rgba(42, 36, 34, .10); font-size: 16px; letter-spacing: 2px; }
     .ui-input .caret { width: 2px; height: 20px; background: #C64E3E; margin-left: 2px; }
     .ui-hint { margin-top: 6px; font-size: 13px; color: #857B74; }
     .ui-goals { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
@@ -552,16 +553,15 @@
           </li>
           <li data-reveal style="--d: 80ms">
             <div class="shot">
-              <div class="ui" data-ui role="img" aria-label="App 註冊畫面示意：「你是從哪裡知道 Foci 的？」選了「朋友介紹」，下面填好邀請碼">
+              <div class="ui" data-ui role="img" aria-label="App 註冊畫面示意：「你是從哪裡知道 Foci 的？」這一步下方的「有朋友的邀請碼嗎？」欄位填好邀請碼">
                 <p class="ui-title">你是從哪裡知道 Foci 的？</p>
                 <p class="ui-sub">選填。讓我們知道該在哪裡介紹 Foci。</p>
                 <div class="ui-chips">
                   <span>App Store／Google Play 搜尋</span>
-                  <span class="on">朋友介紹</span>
+                  <span>朋友介紹</span>
                   <span>Threads</span>
-                  <span>Instagram</span>
-                  <span>Facebook</span>
                 </div>
+                <p class="ui-field">有朋友的邀請碼嗎？</p>
                 <div class="ui-input">FOCI10<span class="caret"></span></div>
                 <p class="ui-hint">朋友在「我的 → 邀請朋友」可以看到他的邀請碼</p>
               </div>
@@ -569,8 +569,8 @@
             <div class="step-text">
               <p class="step-no" aria-hidden="true">2</p>
               <h3>朋友：註冊時填碼</h3>
-              <p>朋友下載 Foci，註冊時在「從哪裡知道 Foci」選「朋友介紹」，填入你的邀請碼。</p>
-              <p class="fine">註冊時沒填，7 天內可以到「我的 → 邀請朋友」補填。每個帳號只能填一次。</p>
+              <p>朋友下載 Foci，註冊到「你是從哪裡知道 Foci 的？」這一步，在「有朋友的邀請碼嗎？」填入你的邀請碼。</p>
+              <p class="fine">1.2.13 以前的版本要先選「朋友介紹」才會出現欄位。註冊時沒填，7 天內可以到「我的 → 邀請朋友」補填；每個帳號只能填一次。</p>
             </div>
           </li>
           <li data-reveal style="--d: 160ms">
@@ -675,7 +675,7 @@
         <div class="reply" data-reveal style="--d: 100ms">
           <div>
             <h2 id="dl-title">下載 Foci</h2>
-            <p class="reply-sub">下載後註冊，在「從哪裡知道 Foci」選「朋友介紹」，填朋友給你的邀請碼。</p>
+            <p class="reply-sub">下載後註冊，到「你是從哪裡知道 Foci 的？」這一步填朋友給你的邀請碼。</p>
             <div class="reply-act">
               <div class="qr-card">
                 <svg class="qr" viewBox="0 0 37 37" role="img" aria-label="App Store 下載 QR code"><use href="#qr-appstore" /></svg>
