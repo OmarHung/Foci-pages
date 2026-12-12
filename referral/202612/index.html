@@ -3,140 +3,919 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>「邀朋友，一起拿 VIP」活動辦法｜Foci</title>
+  <script>document.documentElement.classList.add('js');</script>
+  <title>邀朋友，一起拿 VIP｜Foci 邀請活動與活動辦法</title>
   <link rel="canonical" href="https://www.foci-app.com/referral/202612/" />
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png" />
   <link rel="apple-touch-icon" href="/assets/icon-180.png" />
   <meta name="description" content="Foci「邀朋友，一起拿 VIP」活動辦法：2026/12/12～2027/3/31，朋友填你的邀請碼並完成條件，每 3 位送你 VIP 30 天體驗券，朋友也拿 VIP 7 天體驗券。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:title" content="邀朋友，一起拿 VIP｜Foci" />
+  <meta property="og:description" content="2026/12/12～2027/3/31，朋友填你的邀請碼並完成條件，每 3 位送你 VIP 30 天體驗券，朋友也拿 VIP 7 天。" />
+  <meta property="og:url" content="https://www.foci-app.com/referral/202612/" />
+  <meta name="theme-color" content="#C64E3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+
   <style>
-    :root { --ink: #2b2b2b; --ink2: #555; --accent: #DC5E4E; --line: #ececec; --bg: #fafafa; }
-    * { box-sizing: border-box; }
+    /* ── Tokens：顏色與字體沿用官網與 App（apps/mobile/src/theme.ts） ──
+       這一頁的主角是 App 裡的「體驗券」：首屏是一張票，步驟是一排撕得下來的票根，
+       試算是收據，頁尾是明信片背面。票根的金色只給體驗券（App 也是金色只給 VIP）。 */
+    :root {
+      --bg: #FAFAF9;
+      --surface: #F2F1EF;
+      --paper: #FFFFFF;
+      --ink: #2A2422;
+      --muted: #6F655F;
+      --field: #C64E3E;           /* App 的珊瑚主色，白字 4.6:1 */
+      --field-deep: #A63A2C;      /* 按壓、淺底上的珊瑚字 */
+      --accent: #DC5E4E;
+      --accent-soft: #F8EAE4;
+      --gold: #B0894A;
+      --gold-ink: #75572A;
+      --gold-soft: #F4ECDC;
+      --gold-on-ink: #E2C892;     /* 深色底上的金色數字，對比 10:1 */
+      --dots: rgba(42, 36, 34, .22);
+
+      --serif: "Noto Serif TC", "Songti TC", "Noto Serif CJK TC", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+
+      --step-giant: clamp(120px, 17vw, 260px);
+      --step-display: clamp(48px, 6.4vw, 96px);
+      --step-heading: clamp(32px, 3.4vw, 52px);
+      --step-lead: clamp(18px, 1.4vw, 21px);
+      --step-body: 16px;
+      --step-small: 14px;
+
+      --margin: clamp(20px, 3.4vw, 48px);
+      --gap: clamp(16px, 1.7vw, 24px);
+      --section: clamp(96px, 11vw, 168px);
+      --radius: 24px;
+      --ease: cubic-bezier(.22, .7, .3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
     body {
       margin: 0; background: var(--bg); color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      line-height: 1.75; font-size: 16px;
+      font-family: var(--sans); font-size: var(--step-body); line-height: 1.65;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
     }
-    .wrap { max-width: 760px; margin: 0 auto; padding: 48px 22px 80px; }
-    header { border-bottom: 2px solid var(--accent); padding-bottom: 20px; margin-bottom: 28px; }
-    h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: 0.5px; }
-    .sub { color: var(--ink2); font-size: 14px; }
-    h2 { font-size: 19px; margin: 36px 0 10px; padding-left: 10px; border-left: 4px solid var(--accent); }
-    p, li { color: var(--ink2); }
-    ul, ol { padding-left: 22px; margin: 8px 0; }
-    li { margin: 4px 0; }
-    a { color: var(--accent); word-break: break-all; }
-    strong { color: var(--ink); }
-    .note { background: #fff6f4; border: 1px solid #f3d5cf; border-radius: 8px; padding: 12px 16px; font-size: 14.5px; margin: 16px 0; }
-    .note p { margin: 4px 0; }
-    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
-    th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); color: var(--ink2); }
-    th { width: 1%; padding-right: 18px; color: var(--ink); font-weight: 600; white-space: nowrap; }
-    a[href^="mailto:"] { white-space: nowrap; }
-    footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13.5px; color: #888; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 700; margin: 0; letter-spacing: -0.02em; }
+    p { margin: 0; }
+    :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .field :focus-visible, .calc :focus-visible, .dl :focus-visible, .foot :focus-visible { outline-color: #fff; }
+    .field .ticket :focus-visible, .dl .reply :focus-visible, .foot .card :focus-visible { outline-color: var(--ink); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .skip { position: absolute; left: var(--margin); top: -60px; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 999px; z-index: 30; }
+    .skip:focus { top: 12px; }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap);
+      padding-inline: var(--margin); max-width: 1440px; margin-inline: auto;
+    }
+
+    /* ── 按鈕與連結：全頁只有一種按鈕（全圓角） ── */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 52px; padding: 0 28px; border-radius: 999px; border: 0;
+      background: var(--field); color: #fff; font-weight: 600; font-size: var(--step-body);
+      text-decoration: none; white-space: nowrap;
+      transition: background-color .2s var(--ease), transform .2s var(--ease);
+    }
+    .btn:hover { background: var(--field-deep); }
+    .btn:active { transform: scale(.97); }
+    .btn svg { height: 18px; width: 18px; flex: none; }
+    .btn-sm { min-height: 44px; padding: 0 20px; }
+    .btn-ink { background: var(--ink); }
+    .btn-ink:hover { background: #000; }
+    .text-link {
+      font-weight: 600; text-decoration: underline; text-underline-offset: 6px;
+      text-decoration-thickness: 2px; text-decoration-color: var(--accent);
+      transition: text-decoration-color .2s var(--ease), color .2s var(--ease);
+    }
+    .text-link:hover { color: var(--field-deep); text-decoration-color: var(--field-deep); }
+
+    /* ── 頂列 ── */
+    .bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      height: 80px; padding-inline: var(--margin); max-width: 1440px; margin-inline: auto;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand svg { width: 44px; height: 28px; overflow: visible; }
+    .brand span { font-family: var(--serif); font-weight: 700; font-size: var(--step-lead); letter-spacing: -0.01em; }
+    .nav { display: flex; align-items: center; gap: clamp(16px, 2.2vw, 32px); }
+    .nav a:not(.btn) { text-decoration: none; transition: color .2s var(--ease); }
+    .nav a:not(.btn):hover { color: var(--field-deep); }
+
+    /* ── 首屏：珊瑚色底上的一張體驗券 ── */
+    .field { position: relative; background: var(--field); color: #fff; overflow: hidden; }
+    .field-rings { position: absolute; right: -12vw; bottom: -18vw; width: 70vw; max-width: 1100px; pointer-events: none; }
+    .field-rings path, .field-rings circle { stroke: rgba(255, 255, 255, .09); }
+    .hero { padding-block: clamp(40px, 6vw, 96px) clamp(56px, 7vw, 112px); }
+    .hero .grid { align-items: center; }
+    .ticket {
+      grid-column: 1 / -1; position: relative; display: flex; min-height: clamp(440px, 40vw, 560px);
+      color: var(--ink); max-width: 1240px; width: 100%; margin-inline: auto;
+    }
+    .t-main {
+      flex: 1 1 auto; background: var(--paper); border-radius: var(--radius) 0 0 var(--radius);
+      padding: clamp(32px, 4.4vw, 64px); display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+    }
+    .t-main h1 { font-size: var(--step-display); line-height: 1.04; letter-spacing: -0.03em; }
+    .t-main h1 span { display: block; }
+    .t-lead { margin-top: 24px; font-size: var(--step-lead); line-height: 1.6; max-width: 30em; }
+    .t-fields { display: flex; flex-wrap: wrap; gap: 20px clamp(24px, 3.6vw, 56px); margin: 0; }
+    .t-fields dt { font-size: var(--step-small); color: var(--muted); }
+    .t-fields dd { margin: 2px 0 0; font-weight: 600; font-size: 17px; font-variant-numeric: tabular-nums; }
+    .t-act { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+
+    /* 票根：金色，左邊是一排圓點打孔，上下各咬一個半圓缺口 */
+    .t-stub {
+      flex: 0 0 clamp(300px, 30%, 380px); position: relative; background: var(--gold-soft); color: var(--ink);
+      border-radius: 0 var(--radius) var(--radius) 0; border-left: 5px dotted rgba(117, 87, 42, .38);
+      padding: clamp(28px, 3vw, 44px) clamp(24px, 2.6vw, 40px); display: flex; flex-direction: column; gap: 24px;
+    }
+    .t-stub::before, .t-stub::after {
+      content: ""; position: absolute; left: -21px; width: 36px; height: 36px; border-radius: 50%; background: var(--field);
+    }
+    .t-stub::before { top: -18px; }
+    .t-stub::after { bottom: -18px; }
+    .countdown { font-size: 17px; color: var(--gold-ink); font-weight: 600; min-height: 1.6em; }
+    .countdown b { font-family: var(--serif); font-size: 32px; color: var(--ink); margin-inline: 4px; font-variant-numeric: tabular-nums; }
+    .rewards { margin: 0; display: grid; gap: 22px; }
+    .rewards dt { font-size: var(--step-body); font-weight: 600; color: var(--gold-ink); }
+    .rewards dd { margin: 0; }
+    .rewards .big { display: block; font-family: var(--serif); font-weight: 700; font-size: clamp(36px, 3.4vw, 50px); line-height: 1.1; letter-spacing: -0.02em; }
+    .rewards .small { display: block; margin-top: 4px; font-size: 15px; color: var(--ink); }
+    .stub-note { margin-top: auto; font-size: 15px; color: var(--gold-ink); padding-right: 84px; }
+    .sticker { position: absolute; right: 14px; bottom: 10px; width: 92px; height: 92px; }
+
+    /* ── 怎麼參加：一排四張撕得下來的票根 ── */
+    .steps { background: var(--surface); padding-block: var(--section); }
+    .sec-head { grid-column: 1 / 8; }
+    .sec-head h2 { font-size: var(--step-heading); line-height: 1.15; }
+    .sec-head p { margin-top: 20px; font-size: var(--step-lead); line-height: 1.6; max-width: 32em; }
+    .strip {
+      grid-column: 1 / -1; margin: clamp(48px, 5vw, 72px) 0 0; padding: 0; list-style: none;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .strip > li {
+      position: relative; background: var(--paper); padding: 24px 24px 32px; display: flex; flex-direction: column; gap: 24px;
+    }
+    .strip > li:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+    .strip > li:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+    .strip > li + li { border-left: 5px dotted var(--dots); }
+    .strip > li + li::before, .strip > li + li::after {
+      content: ""; position: absolute; left: -21px; width: 36px; height: 36px; border-radius: 50%; background: var(--surface);
+    }
+    .strip > li + li::before { top: -18px; }
+    .strip > li + li::after { bottom: -18px; }
+    .shot { height: 300px; overflow: hidden; border-radius: 18px; }
+    .step-no { font-family: var(--serif); font-weight: 700; font-size: 44px; line-height: 1; color: var(--field); }
+    .step-text h3 { margin-top: 12px; font-size: 24px; line-height: 1.3; }
+    .step-text p:not(.step-no) { margin-top: 10px; font-size: var(--step-body); line-height: 1.7; }
+    .step-text .fine { color: var(--muted); font-size: 15px; }
+
+    /* App 介面片段（data-ui）：照 App 的邀請頁、註冊頁畫的示意 */
+    /* 下面幾個 1px 框是 App 本身的樣式（data-ui 片段照實畫） */
+    .ui { background: #F7F3EF; height: 100%; padding: 14px; font-size: 14px; line-height: 1.5; color: #2A2422; }
+    .ui-head { position: relative; display: flex; align-items: center; justify-content: center; height: 30px; font-weight: 600; font-size: 15px; }
+    .ui-head svg { position: absolute; left: 0; width: 18px; height: 18px; color: #2A2422; }
+    .ui-panel { margin-top: 12px; background: #fff; border: 1px solid rgba(42, 36, 34, .10); border-radius: 16px; padding: 12px; }
+    .ui-label { font-size: 13px; font-weight: 500; color: #857B74; }
+    .ui-body { margin-top: 6px; font-size: 14px; }
+    .ui-code-row { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+    .ui-code { flex: 1; min-width: 0; font-family: var(--serif); font-weight: 700; font-size: 20px; letter-spacing: 2px; }
+    .ui-btn { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 10px; border-radius: 10px; font-weight: 600; font-size: 14px; white-space: nowrap; }
+    .ui-btn svg { width: 15px; height: 15px; }
+    .ui-btn.ghost { background: #fff; border: 1px solid rgba(42, 36, 34, .10); }
+    .ui-btn.primary { background: #C64E3E; color: #fff; }
+    .ui-meter { margin-top: 10px; height: 8px; border-radius: 999px; background: #FBF8F4; border: 1px solid rgba(42, 36, 34, .06); overflow: hidden; }
+    .ui-meter i { display: block; height: 100%; border-radius: 999px; background: #C64E3E; }
+    .ui-title { font-family: var(--serif); font-weight: 700; font-size: 19px; line-height: 1.35; margin-top: 4px; }
+    .ui-sub { margin-top: 4px; font-size: 13px; color: #6F655F; }
+    .ui-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .ui-chips span { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; background: #fff; border: 1px solid rgba(42, 36, 34, .12); font-size: 13px; }
+    .ui-chips .on { background: #F8EAE4; border-color: rgba(198, 78, 62, .45); color: #A63A2C; font-weight: 600; }
+    .ui-input { margin-top: 12px; min-height: 42px; display: flex; align-items: center; padding: 0 12px; border-radius: 12px; background: #FBF8F4; border: 1px solid rgba(42, 36, 34, .10); font-size: 16px; letter-spacing: 2px; }
+    .ui-input .caret { width: 2px; height: 20px; background: #C64E3E; margin-left: 2px; }
+    .ui-hint { margin-top: 6px; font-size: 13px; color: #857B74; }
+    .ui-goals { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+    .ui-goals li { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; }
+    .ui-goals svg { flex: none; width: 18px; height: 18px; margin-top: 2px; color: #857B74; }
+    .ui-goals .done { color: #6F655F; }
+    .ui-goals .done svg { color: #4E9A77; }
+    .ui-voucher { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+    .ui-voucher + .ui-voucher { margin-top: 12px; }
+    .ui-tix { flex: none; width: 38px; height: 38px; border-radius: 12px; background: #F4ECDC; display: grid; place-items: center; color: #8E6C34; }
+    .ui-tix svg { width: 20px; height: 20px; }
+    .ui-voucher div { flex: 1; min-width: 0; }
+    .ui-vt { font-weight: 600; font-size: 14px; }
+    .ui-vm { font-size: 13px; color: #857B74; }
+
+    /* ── 試算：左邊是大數字，右邊是收據 ── */
+    .calc { background: var(--ink); color: #fff; padding-block: var(--section); }
+    .calc-left { grid-column: 1 / 7; display: flex; flex-direction: column; }
+    .calc-left h2 { font-size: var(--step-heading); line-height: 1.15; }
+    .calc-intro { margin-top: 20px; font-size: var(--step-lead); line-height: 1.6; max-width: 26em; }
+    .stepper { display: flex; align-items: center; gap: 16px; margin-top: 40px; }
+    .stepper button {
+      width: 56px; height: 56px; border-radius: 50%; border: 0; background: #fff; color: var(--ink);
+      display: grid; place-items: center; transition: transform .15s var(--ease), background-color .2s var(--ease), opacity .2s var(--ease);
+    }
+    .stepper button svg { width: 22px; height: 22px; }
+    .stepper button:hover { background: var(--gold-soft); }
+    .stepper button:active { transform: scale(.9); }
+    .stepper button:disabled { opacity: .35; cursor: default; transform: none; }
+    .stepper output { min-width: 9em; text-align: center; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .faces { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 20px; }
+    .faces li { display: flex; gap: 0; }
+    .faces img {
+      width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 3px solid var(--ink); margin-left: -10px;
+      filter: grayscale(1); opacity: .32; transition: filter .35s var(--ease), opacity .35s var(--ease), transform .35s var(--ease);
+    }
+    .faces img:first-child { margin-left: 0; }
+    .faces img.on { filter: none; opacity: 1; transform: translateY(-4px); }
+    .total { margin-top: auto; padding-top: 48px; font-family: var(--serif); font-weight: 700; font-size: var(--step-giant); line-height: .86; letter-spacing: -0.04em; color: var(--gold-on-ink); font-variant-numeric: tabular-nums; }
+    .total .unit { font-size: .3em; letter-spacing: 0; margin-left: .15em; color: #fff; }
+    .total-cap { margin-top: 18px; font-size: 18px; max-width: 28em; }
+
+    .slip {
+      grid-column: 8 / 13; align-self: start; position: relative; background: var(--paper); color: var(--ink);
+      padding: 32px 32px 0; border-radius: var(--radius) var(--radius) 0 0; margin-bottom: 8px;
+    }
+    .slip::after {
+      content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 8px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 0h16L8 8z' fill='%23fff'/%3E%3C/svg%3E") repeat-x;
+    }
+    .slip h3 { font-size: 24px; line-height: 1.3; }
+    .slip h4 { margin: 24px 0 6px; font-size: var(--step-body); }
+    .slip dl { margin: 0; }
+    .row { display: flex; align-items: baseline; gap: 8px; padding: 6px 0; font-size: var(--step-body); font-variant-numeric: tabular-nums; }
+    .row dt { flex: none; max-width: 62%; }
+    .row .lead-dots { flex: 1; min-width: 16px; border-bottom: 4px dotted var(--dots); transform: translateY(-4px); }
+    .row dd { margin: 0; flex: none; font-weight: 600; text-align: right; }
+    .slip-total {
+      display: flex; align-items: center; gap: 8px; margin: 24px -32px 0; padding: 0 32px; min-height: 56px;
+      background: var(--ink); color: #fff; font-weight: 600; font-size: 18px; font-variant-numeric: tabular-nums;
+    }
+    .slip-total span:first-child { flex: 1; }
+    .slip-note { padding: 14px 0 24px; font-size: 15px; color: var(--muted); }
+
+    /* ── 下載：珊瑚色底上一張微斜的回函卡 ── */
+    .dl { background: var(--field); color: #fff; padding-top: var(--section); overflow: hidden; }
+    .dl .grid { align-items: end; }
+    .dl-note { grid-column: 1 / 5; padding-bottom: 96px; }
+    .dl-note p { font-size: clamp(20px, 1.6vw, 24px); line-height: 1.55; }
+    .dl-note p + p { margin-top: 16px; font-size: var(--step-body); }
+    .reply {
+      grid-column: 6 / 13; position: relative; background: var(--paper); color: var(--ink);
+      display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px; align-items: start;
+      padding: clamp(32px, 3.6vw, 56px); margin-bottom: -60px; rotate: -2deg; transform-origin: 30% 100%;
+      border-radius: var(--radius) var(--radius) 0 0; padding-bottom: calc(clamp(32px, 3.6vw, 56px) + 60px);
+    }
+    .reply h2 { font-size: var(--step-heading); line-height: 1.15; }
+    .reply-sub { margin-top: 14px; font-size: 17px; }
+    .reply-act { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 28px; }
+    .reply-shot { border-radius: 18px; overflow: hidden; background: var(--surface); aspect-ratio: 720 / 1100; }
+    .reply-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .qr-card, .dl-desk { display: none; }
+    @media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+      .qr-card { display: flex; }
+      .dl-touch { display: none; }
+      .dl-desk { display: inline-flex; }
+    }
+    .qr-card { align-items: center; gap: 18px; padding: 12px 20px 12px 12px; border-radius: 20px; background: var(--surface); text-align: left; }
+    .qr { width: 111px; height: 111px; flex: none; background: #fff; padding: 0; }
+    .qr-title { font-weight: 600; }
+    .qr-sub { margin-top: 4px; font-size: var(--step-small); color: var(--muted); }
+    .qr-link { display: inline-block; margin-top: 8px; font-size: var(--step-small); color: var(--muted); text-underline-offset: 4px; transition: color .2s var(--ease); }
+    .qr-link:hover { color: var(--field-deep); }
+
+    /* ── 完整活動辦法：一張長紙，左邊是目錄 ── */
+    .rules { background: var(--surface); padding-block: calc(var(--section) + 24px) var(--section); }
+    .toc { grid-column: 1 / 4; align-self: start; position: sticky; top: 32px; }
+    .toc h2 { font-size: var(--step-heading); line-height: 1.15; }
+    .toc .updated { margin-top: 12px; color: var(--muted); font-size: 15px; }
+    .toc ol { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 4px; }
+    .toc a { display: block; padding: 6px 0; text-decoration: none; transition: color .2s var(--ease), transform .2s var(--ease); }
+    .toc a:hover { color: var(--field-deep); transform: translateX(4px); }
+    .sheet {
+      grid-column: 5 / 13; position: relative; background: var(--paper); padding: clamp(32px, 4vw, 64px);
+      border-radius: 0 0 var(--radius) var(--radius); max-width: 860px; margin-top: 8px;
+    }
+    .sheet::before {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 8px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 8L8 0l8 8z' fill='%23fff'/%3E%3C/svg%3E") repeat-x;
+    }
+    .sheet h3 { font-size: 22px; line-height: 1.35; margin: 48px 0 12px; scroll-margin-top: 24px; }
+    .sheet h3:first-of-type { margin-top: 40px; }
+    .sheet p, .sheet li { font-size: var(--step-body); line-height: 1.8; }
+    .sheet p + p { margin-top: 8px; }
+    .sheet ul, .sheet ol { padding-left: 22px; margin: 8px 0; }
+    .sheet li { margin: 6px 0; }
+    .sheet a { color: var(--field-deep); text-underline-offset: 3px; }
+    .sheet a[href^="mailto:"] { white-space: nowrap; }
+    .summary { background: var(--accent-soft); border-radius: 18px; padding: 20px 24px; }
+    .summary p { font-size: 17px; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: var(--step-body); }
+    th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid rgba(42, 36, 34, .10); }
+    th { width: 1%; padding-left: 0; padding-right: 20px; font-weight: 600; white-space: nowrap; }
+
+    /* ── 頁尾：明信片的背面 ── */
+    .foot { background: var(--ink); color: var(--ink); padding: clamp(72px, 8vw, 120px) 0 clamp(40px, 4vw, 64px); }
+    .card {
+      grid-column: 2 / 12; position: relative; background: var(--paper); border-radius: 0 0 var(--radius) var(--radius);
+      padding: clamp(36px, 4.4vw, 64px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px clamp(32px, 5vw, 80px);
+      margin-top: 18px;
+    }
+    .card::before {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 18px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18'%3E%3Cpath d='M0 18a18 18 0 0 1 36 0z' fill='%23fff'/%3E%3C/svg%3E") repeat-x;
+    }
+    .card h2 { font-size: clamp(28px, 2.4vw, 36px); line-height: 1.2; }
+    .card-msg p { margin-top: 16px; font-size: 17px; line-height: 1.7; max-width: 28em; }
+    .card-addr { position: relative; padding-top: 8px; }
+    .stamp {
+      position: absolute; right: 0; top: -8px; width: 104px; padding: 8px 8px 6px; background: var(--gold-soft);
+      transform: rotate(4deg); text-align: center; font-family: var(--serif); font-weight: 700; font-size: 14px; color: var(--gold-ink);
+    }
+    .stamp img { width: 88px; height: 88px; margin: 0 auto; }
+    .card-addr ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; max-width: calc(100% - 128px); }
+    .card-addr a { font-size: 18px; text-decoration: none; transition: color .2s var(--ease); }
+    .card-addr a:hover { color: var(--field-deep); text-decoration: underline; text-underline-offset: 4px; }
+    .imprint { grid-column: 1 / -1; text-align: center; font-size: 13.5px; color: var(--muted); }
+
+    /* ── 平板 ── */
+    @media (max-width: 1100px) {
+      .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .strip > li:nth-child(1) { border-radius: var(--radius) 0 0 0; }
+      .strip > li:nth-child(2) { border-radius: 0 var(--radius) 0 0; }
+      .strip > li:nth-child(3) { border-radius: 0 0 0 var(--radius); border-left: 0; border-top: 5px dotted var(--dots); }
+      .strip > li:nth-child(4) { border-radius: 0 0 var(--radius) 0; border-top: 5px dotted var(--dots); }
+      .strip > li:nth-child(3)::before, .strip > li:nth-child(3)::after { display: none; }
+      .calc-left, .slip { grid-column: 1 / -1; }
+      .slip { margin-top: 56px; }
+      .total { padding-top: 40px; }
+      .dl-note { grid-column: 1 / -1; padding-bottom: 40px; }
+      .reply { grid-column: 1 / -1; }
+      .toc { grid-column: 1 / -1; position: static; }
+      .toc ol { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+      .sheet { grid-column: 1 / -1; margin-top: 48px; max-width: none; }
+      .card { grid-column: 1 / -1; }
+    }
+
+    /* ── 手機 ── */
+    @media (max-width: 760px) {
+      .bar { height: 64px; }
+      .nav a:not(.btn) { display: none; }
+      .hero { padding-block: 20px 56px; }
+      .ticket { flex-direction: column; min-height: 0; }
+      .t-main { border-radius: var(--radius) var(--radius) 0 0; padding: 32px 24px; gap: 28px; }
+      .t-main h1 { font-size: clamp(44px, 12.5vw, 64px); }
+      .t-stub {
+        flex: none; border-left: 0; border-top: 5px dotted rgba(117, 87, 42, .38); border-radius: 0 0 var(--radius) var(--radius);
+        padding: 28px 24px 32px;
+      }
+      .t-stub::before, .t-stub::after { top: -21px; bottom: auto; }
+      .t-stub::before { left: -18px; }
+      .t-stub::after { left: auto; right: -18px; }
+      .t-fields { display: grid; grid-template-columns: 1fr 1fr; }
+      .t-fields div:first-child { grid-column: 1 / -1; }
+      .field-rings { width: 160vw; right: -70vw; bottom: -40vw; }
+      .sec-head { grid-column: 1 / -1; }
+      .strip { grid-template-columns: 1fr; }
+      .strip > li, .strip > li:nth-child(n) { border-radius: 0; border-left: 0; }
+      .strip > li:first-child { border-radius: var(--radius) var(--radius) 0 0; }
+      .strip > li:last-child { border-radius: 0 0 var(--radius) var(--radius); }
+      .strip > li + li { border-top: 5px dotted var(--dots); }
+      .strip > li + li::before, .strip > li + li::after, .strip > li:nth-child(3)::before, .strip > li:nth-child(3)::after { display: block; top: -21px; bottom: auto; }
+      .strip > li + li::before { left: -18px; }
+      .strip > li + li::after { left: auto; right: -18px; }
+      .shot { height: auto; }
+      .ui { height: auto; }
+      .stepper button { width: 52px; height: 52px; }
+      .stepper output { font-size: 18px; min-width: 0; flex: 1; }
+      .faces { gap: 10px; }
+      .faces img { width: 40px; height: 40px; margin-left: -8px; border-width: 2px; }
+      .total { font-size: 34vw; }
+      .slip { padding: 24px 20px 0; }
+      .slip-total { margin-inline: -20px; padding-inline: 20px; }
+      .row dt { max-width: 68%; }
+      .reply { grid-template-columns: 1fr; rotate: -1deg; }
+      .reply-shot { max-width: 220px; aspect-ratio: 720 / 900; }
+      .toc ol { grid-template-columns: 1fr; }
+      .card { grid-template-columns: 1fr; }
+      .stamp { width: 80px; padding: 6px; font-size: 13px; }
+      .stamp img { width: 68px; height: 68px; }
+      .card-msg { padding-right: 88px; }
+      .card-addr ul { max-width: none; }
+      th, td { display: block; width: auto; padding: 0; border: 0; }
+      th { padding-top: 12px; white-space: normal; }
+      td { padding-bottom: 12px; border-bottom: 1px solid rgba(42, 36, 34, .10); }
+    }
+
+    /* ── 動態：只用 transform 與 opacity；沒有 JS 時內容照常顯示 ── */
+    .js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: var(--d, 0ms); }
+    .js [data-reveal].in { opacity: 1; transform: none; }
+    .js .ticket { animation: ticket-in 1s var(--ease) both; }
+    @keyframes ticket-in { from { opacity: 0; transform: translateY(40px) rotate(-2.5deg); } to { opacity: 1; transform: none; } }
+    .sticker { animation: bob 3.6s ease-in-out 1.2s infinite; transform-origin: 50% 90%; }
+    @keyframes bob { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-6deg) translateY(-3px); } }
+    .field-rings { animation: drift 30s linear infinite; transform-origin: 40% 45%; }
+    @keyframes drift { to { transform: rotate(360deg); } }
+    .total-num.bump { animation: bump .4s var(--ease); display: inline-block; }
+    @keyframes bump { 40% { transform: translateY(-8px); } }
+    .shot { transition: transform .35s var(--ease); }
+    .strip > li:hover .shot { transform: translateY(-6px) rotate(-1deg); }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js [data-reveal] { transform: none; transition: opacity .3s linear; }
+      .js .ticket, .sticker, .field-rings, .total-num.bump { animation: none; }
+      .faces img.on, .strip > li:hover .shot, .toc a:hover { transform: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1>「邀朋友，一起拿 VIP」活動辦法</h1>
-      <div class="sub">最後更新：2026 年 12 月 12 日</div>
-    </header>
+  <!-- App Store 下載 QR code（電腦版用）：內容是 https://apps.apple.com/app/apple-store/id6781652664?pt=129044546&ct=referral-202612&mt=8
+       ct=referral-202612 讓 App Store Connect 的 App 分析分得出這檔活動帶來的下載。
+       重新產生：npx qrcode@1.5.4 -t svg -e M -q 0 -o qr.svg '<上面的網址>'，再把 path 的 d 貼過來 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="qr-appstore" viewBox="0 0 37 37"><path stroke="#2A2422" shape-rendering="crispEdges" d="M0 0.5h7m1 0h2m1 0h2m1 0h1m1 0h1m4 0h2m4 0h2m1 0h7M0 1.5h1m5 0h1m1 0h1m6 0h2m2 0h1m3 0h1m2 0h1m3 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m2 0h3m1 0h2m1 0h1m1 0h2m2 0h4m1 0h2m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m2 0h2m3 0h2m1 0h2m1 0h1m2 0h4m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m2 0h1m3 0h1m1 0h1m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m3 0h1m3 0h1m4 0h3m2 0h2m2 0h1m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h2m2 0h7m3 0h2m1 0h2M0 8.5h1m1 0h2m1 0h3m1 0h2m4 0h2m4 0h2m2 0h2m1 0h1m1 0h1m2 0h1m1 0h2M0 9.5h2m2 0h1m3 0h3m1 0h1m1 0h2m2 0h2m1 0h1m1 0h1m1 0h2m3 0h2m1 0h3M1 10.5h2m1 0h1m1 0h3m3 0h1m1 0h1m2 0h4m2 0h1m5 0h1m1 0h1m1 0h1M0 11.5h1m6 0h3m1 0h1m1 0h1m2 0h1m2 0h2m1 0h4m1 0h3m3 0h2M0 12.5h1m5 0h1m1 0h1m6 0h3m1 0h1m4 0h7m1 0h1m2 0h2M0 13.5h5m3 0h4m5 0h1m1 0h2m3 0h1m1 0h3m1 0h4m1 0h2M0 14.5h1m2 0h1m2 0h5m1 0h1m3 0h1m2 0h3m2 0h1m7 0h1m1 0h1M0 15.5h3m1 0h2m3 0h1m1 0h1m2 0h3m3 0h4m3 0h1m1 0h1m1 0h2M1 16.5h3m1 0h2m1 0h2m7 0h2m1 0h2m2 0h2m2 0h1m1 0h1m1 0h3M3 17.5h2m3 0h2m3 0h1m2 0h2m1 0h1m1 0h2m1 0h2m1 0h3m1 0h1m2 0h3M1 18.5h1m1 0h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m3 0h4m1 0h2M1 19.5h1m3 0h1m1 0h2m2 0h2m2 0h4m1 0h1m1 0h1m1 0h1m4 0h1m1 0h2m1 0h2M0 20.5h1m3 0h1m1 0h1m1 0h2m1 0h9m1 0h1m6 0h2m1 0h2m3 0h1M0 21.5h1m1 0h4m1 0h1m1 0h2m1 0h2m2 0h2m1 0h3m1 0h2m3 0h2m3 0h1M0 22.5h4m2 0h1m3 0h1m2 0h1m2 0h2m2 0h6m3 0h1m1 0h1m3 0h2M0 23.5h1m4 0h1m1 0h1m1 0h6m1 0h5m1 0h1m1 0h2m1 0h1m1 0h1m2 0h3m1 0h1M1 24.5h1m1 0h1m1 0h2m11 0h2m1 0h1m1 0h3m2 0h1m1 0h3m1 0h1M2 25.5h1m2 0h1m2 0h3m1 0h2m2 0h3m1 0h1m1 0h1m2 0h1m3 0h1m1 0h1m1 0h1m1 0h2M1 26.5h1m1 0h1m1 0h4m1 0h1m2 0h1m3 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h2M0 27.5h1m1 0h2m1 0h1m3 0h1m1 0h4m1 0h1m1 0h1m2 0h3m3 0h1m2 0h1m4 0h2M3 28.5h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h1m1 0h4m1 0h1m1 0h6m2 0h2M8 29.5h1m1 0h1m1 0h4m1 0h1m2 0h1m2 0h3m2 0h1m3 0h1m1 0h1m1 0h1M0 30.5h7m1 0h1m3 0h1m1 0h5m3 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1M0 31.5h1m5 0h1m1 0h1m1 0h2m3 0h4m1 0h2m2 0h1m3 0h1m3 0h1m2 0h1M0 32.5h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h2m1 0h3m2 0h4m1 0h6M0 33.5h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m4 0h2m6 0h3m1 0h2M0 34.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h2m1 0h5m3 0h3m3 0h1m1 0h1m2 0h1M0 35.5h1m5 0h1m2 0h4m1 0h1m3 0h1m3 0h2m1 0h2m1 0h1m2 0h4M0 36.5h7m1 0h1m4 0h1m3 0h2m1 0h1m1 0h1m1 0h3m5 0h2m1 0h2"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5M5 12v6.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-todo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h14a1.5 1.5 0 0 1 1.5 1.5V10a2 2 0 0 0 0 4v2.5A1.5 1.5 0 0 1 19 18H5a1.5 1.5 0 0 1-1.5-1.5V14a2 2 0 0 0 0-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 6.5v11" stroke="currentColor" stroke-width="1.8" stroke-dasharray="2 2"/></symbol>
+    <symbol id="i-apple" viewBox="4.4 3.25 14.4 17.65"><path fill="currentColor" d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.75 2.2 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.66-2.14.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.31-.89-2.32-3.55zM14.18 6.13c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.93 2.69.98.08 1.98-.5 2.59-1.23z"/></symbol>
+    <symbol id="i-play" viewBox="1.12 -0.1 21.75 24.2"><path fill="currentColor" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  </svg>
+  <a class="skip" href="#main">跳到主要內容</a>
 
-    <div class="note">
-      <p>活動期間，朋友註冊 Foci 時填你的邀請碼，並在期限內完成條件，就算成功邀請一位。<strong>每成功邀請 3 位，你拿到一張 VIP 30 天體驗券</strong>；朋友自己完成條件，<strong>也拿到一張 VIP 7 天體驗券</strong>。</p>
-      <p>體驗券期滿自動結束，不會扣款。</p>
+  <header class="bar">
+    <a class="brand" href="/" aria-label="Foci 首頁">
+      <svg viewBox="116 56 232 150" aria-hidden="true">
+        <circle cx="196" cy="130" r="60" fill="none" stroke="#E2674F" stroke-width="23" />
+        <path d="M 308.9 177.3 A 60 60 0 1 1 308.9 82.7" fill="none" stroke="#F0A58C" stroke-width="23" stroke-linecap="round" />
+        <path d="M 248.0 160.0 A 60 60 0 0 1 150.0 168.6" fill="none" stroke="#E2674F" stroke-width="23" />
+      </svg>
+      <span>Foci</span>
+    </a>
+    <nav class="nav" aria-label="主選單">
+      <a href="#steps">怎麼參加</a>
+      <a href="#calc">算算看</a>
+      <a href="#rules">活動辦法</a>
+      <a class="btn btn-sm" href="#download">下載 App</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ── 首屏：體驗券 ── -->
+    <section class="field hero" aria-labelledby="hero-title">
+      <svg class="field-rings" viewBox="116 56 232 150" aria-hidden="true">
+        <circle cx="196" cy="130" r="60" fill="none" stroke-width="10" />
+        <path d="M 308.9 177.3 A 60 60 0 1 1 308.9 82.7" fill="none" stroke-width="10" stroke-linecap="round" />
+      </svg>
+      <div class="grid">
+        <article class="ticket">
+          <div class="t-main">
+            <div>
+              <h1 id="hero-title"><span>邀朋友，</span><span>一起拿 VIP</span></h1>
+              <p class="t-lead">朋友註冊 Foci 時填你的邀請碼，並在期限內完成條件。每 3 位朋友達標，送你一張 VIP 30 天體驗券；朋友自己也拿一張 VIP 7 天。</p>
+            </div>
+            <dl class="t-fields">
+              <div><dt>填邀請碼的期間</dt><dd>2026/12/12 – 2027/3/31</dd></div>
+              <div><dt>達標期限</dt><dd>2027/4/7 23:59</dd></div>
+              <div><dt>體驗券</dt><dd>限量 200 張</dd></div>
+            </dl>
+            <div class="t-act">
+              <a class="btn" id="hero-dl" href="#download">下載 Foci</a>
+              <a class="text-link" href="#steps">看怎麼參加</a>
+            </div>
+          </div>
+          <div class="t-stub">
+            <p class="countdown" id="countdown" aria-live="polite"></p>
+            <dl class="rewards">
+              <div><dt>你拿</dt><dd><span class="big">VIP 30 天</span><span class="small">每 3 位朋友達標一張，最多 2 張</span></dd></div>
+              <div><dt>朋友拿</dt><dd><span class="big">VIP 7 天</span><span class="small">自己達標就拿到</span></dd></div>
+            </dl>
+            <p class="stub-note">體驗券不扣款，期滿自動結束。</p>
+            <img class="sticker" src="/assets/stickers/cat-cheer.png" width="160" height="160" alt="Foci 聊天貼圖：橘貓喊加油" />
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── 怎麼參加 ── -->
+    <section class="steps" id="steps" aria-labelledby="steps-title">
+      <div class="grid">
+        <div class="sec-head" data-reveal>
+          <h2 id="steps-title">四步拿到體驗券</h2>
+          <p>你分享邀請碼，朋友填碼並完成三項條件，你們再到 App 裡啟用各自的體驗券。</p>
+        </div>
+        <ol class="strip">
+          <li data-reveal style="--d: 0ms">
+            <div class="shot">
+              <div class="ui" data-ui role="img" aria-label="App 畫面示意：邀請朋友頁的「我的邀請碼」，旁邊有複製與分享按鈕">
+                <div class="ui-head"><svg><use href="#i-back" /></svg>邀請朋友</div>
+                <div class="ui-panel">
+                  <p class="ui-label">我的邀請碼</p>
+                  <div class="ui-code-row">
+                    <span class="ui-code">FOCI10</span>
+                    <span class="ui-btn ghost"><svg><use href="#i-copy" /></svg>複製</span>
+                    <span class="ui-btn primary"><svg><use href="#i-share" /></svg>分享</span>
+                  </div>
+                </div>
+                <div class="ui-panel">
+                  <p class="ui-label">邀朋友，一起拿 VIP</p>
+                  <p class="ui-body">還沒有朋友填你的邀請碼。<br />再 3 位達標就拿到體驗券</p>
+                  <div class="ui-meter"><i style="width: 0"></i></div>
+                </div>
+              </div>
+            </div>
+            <div class="step-text">
+              <p class="step-no" aria-hidden="true">1</p>
+              <h3>你：分享邀請碼</h3>
+              <p>打開 Foci「我的 → 邀請朋友」，複製或分享你的 6 碼邀請碼。</p>
+              <p class="fine">要 1.2.13 以上的版本才看得到，請先更新 App。圖中的碼只是示意。</p>
+            </div>
+          </li>
+          <li data-reveal style="--d: 80ms">
+            <div class="shot">
+              <div class="ui" data-ui role="img" aria-label="App 註冊畫面示意：「你是從哪裡知道 Foci 的？」選了「朋友介紹」，下面填好邀請碼">
+                <p class="ui-title">你是從哪裡知道 Foci 的？</p>
+                <p class="ui-sub">選填。讓我們知道該在哪裡介紹 Foci。</p>
+                <div class="ui-chips">
+                  <span>App Store／Google Play 搜尋</span>
+                  <span class="on">朋友介紹</span>
+                  <span>Threads</span>
+                  <span>Instagram</span>
+                  <span>Facebook</span>
+                </div>
+                <div class="ui-input">FOCI10<span class="caret"></span></div>
+                <p class="ui-hint">朋友在「我的 → 邀請朋友」可以看到他的邀請碼</p>
+              </div>
+            </div>
+            <div class="step-text">
+              <p class="step-no" aria-hidden="true">2</p>
+              <h3>朋友：註冊時填碼</h3>
+              <p>朋友下載 Foci，註冊時在「從哪裡知道 Foci」選「朋友介紹」，填入你的邀請碼。</p>
+              <p class="fine">註冊時沒填，7 天內可以到「我的 → 邀請朋友」補填。每個帳號只能填一次。</p>
+            </div>
+          </li>
+          <li data-reveal style="--d: 160ms">
+            <div class="shot">
+              <div class="ui" data-ui role="img" aria-label="App 畫面示意：被邀請人看到三項條件，兩項已打勾，還差真人認證">
+                <div class="ui-head"><svg><use href="#i-back" /></svg>邀請朋友</div>
+                <div class="ui-panel">
+                  <p class="ui-label">你填了朋友的邀請碼</p>
+                  <p class="ui-body">4/7 前做到下面這些，就拿到一張 VIP 7 天體驗券</p>
+                  <ul class="ui-goals">
+                    <li class="done"><svg><use href="#i-done" /></svg>個人檔案完成 80%（現在 89%）</li>
+                    <li class="done"><svg><use href="#i-done" /></svg>註冊後有再打開 Foci</li>
+                    <li><svg><use href="#i-todo" /></svg>通過真人認證</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="step-text">
+              <p class="step-no" aria-hidden="true">3</p>
+              <h3>朋友：完成三項條件</h3>
+              <p>2027/4/7 23:59 前，個人檔案完成 80%、註冊滿 3 天後再打開 Foci 一次、通過真人認證。</p>
+              <p class="fine">朋友在「邀請朋友」頁看得到自己還差哪幾項。</p>
+            </div>
+          </li>
+          <li data-reveal style="--d: 240ms">
+            <div class="shot">
+              <div class="ui" data-ui role="img" aria-label="App 畫面示意：我的體驗券，一張 VIP 30 天體驗券旁邊有啟用按鈕">
+                <div class="ui-head"><svg><use href="#i-back" /></svg>邀請朋友</div>
+                <div class="ui-panel">
+                  <p class="ui-label">我的體驗券</p>
+                  <div class="ui-voucher">
+                    <span class="ui-tix"><svg><use href="#i-ticket" /></svg></span>
+                    <div><p class="ui-vt">VIP 30 天體驗券</p><p class="ui-vm">邀請朋友達標・2/18 前啟用</p></div>
+                    <span class="ui-btn primary">啟用</span>
+                  </div>
+                </div>
+                <div class="ui-panel">
+                  <p class="ui-label">邀朋友，一起拿 VIP</p>
+                  <p class="ui-body">3 位朋友填了你的邀請碼，3 位達標。<br />再 3 位達標就拿到下一張</p>
+                  <div class="ui-meter"><i style="width: 0"></i></div>
+                </div>
+              </div>
+            </div>
+            <div class="step-text">
+              <p class="step-no" aria-hidden="true">4</p>
+              <h3>拿券，按「啟用」</h3>
+              <p>達標時 App 會發通知，券在「我的 → 邀請朋友」。按「啟用」才開始計算。</p>
+              <p class="fine">發券後 65 天內要啟用，過期作廢。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ── 算算看 ── -->
+    <section class="calc" id="calc" aria-labelledby="calc-title">
+      <div class="grid">
+        <div class="calc-left">
+          <h2 id="calc-title" data-reveal>邀幾位，拿幾天</h2>
+          <p class="calc-intro" data-reveal style="--d: 80ms">按加減，看朋友達標幾位時你拿到多少天 VIP。每 3 位換一張 30 天，每人最多 2 張。</p>
+          <div class="stepper" role="group" aria-label="達標的朋友人數" data-reveal style="--d: 160ms">
+            <button type="button" id="minus" aria-label="少一位朋友"><svg aria-hidden="true"><use href="#i-minus" /></svg></button>
+            <output id="n-out" for="minus plus" aria-live="polite">3 位朋友達標</output>
+            <button type="button" id="plus" aria-label="多一位朋友"><svg aria-hidden="true"><use href="#i-plus" /></svg></button>
+          </div>
+          <ul class="faces" aria-hidden="true" data-reveal style="--d: 200ms">
+            <li><img class="on" src="/assets/referral/face-zhiqing.jpg" width="192" height="192" alt="" loading="lazy" /><img class="on" src="/assets/referral/face-guanyu.jpg" width="192" height="192" alt="" loading="lazy" /><img class="on" src="/assets/referral/face-youxin.jpg" width="192" height="192" alt="" loading="lazy" /></li>
+            <li><img src="/assets/referral/face-yuchen.jpg" width="192" height="192" alt="" loading="lazy" /><img src="/assets/referral/face-mia.jpg" width="192" height="192" alt="" loading="lazy" /><img src="/assets/referral/face-ryan.jpg" width="192" height="192" alt="" loading="lazy" /></li>
+            <li><img src="/assets/referral/face-siyu.jpg" width="192" height="192" alt="" loading="lazy" /><img src="/assets/referral/face-chenghan.jpg" width="192" height="192" alt="" loading="lazy" /><img src="/assets/referral/face-yuting.jpg" width="192" height="192" alt="" loading="lazy" /></li>
+          </ul>
+          <p class="total" data-reveal style="--d: 240ms"><span class="total-num" id="total">30</span><span class="unit">天</span></p>
+          <p class="total-cap" id="total-cap" data-reveal style="--d: 280ms">你拿到 1 張 VIP 30 天體驗券。</p>
+        </div>
+
+        <div class="slip" data-reveal style="--d: 120ms">
+          <h3>明細</h3>
+          <h4>你</h4>
+          <dl>
+            <div class="row"><dt>達標的朋友</dt><span class="lead-dots"></span><dd id="r-n">3 位</dd></div>
+            <div class="row"><dt>換到的體驗券</dt><span class="lead-dots"></span><dd id="r-k">1 張</dd></div>
+            <div class="row"><dt>每張</dt><span class="lead-dots"></span><dd>VIP 30 天</dd></div>
+            <div class="row"><dt>換下一張還差</dt><span class="lead-dots"></span><dd id="r-next">3 位</dd></div>
+          </dl>
+          <h4>朋友</h4>
+          <dl>
+            <div class="row"><dt>每位達標的朋友</dt><span class="lead-dots"></span><dd>VIP 7 天</dd></div>
+            <div class="row"><dt>朋友們拿到的券</dt><span class="lead-dots"></span><dd id="r-f">3 張</dd></div>
+          </dl>
+          <p class="slip-total"><span>你的 VIP 合計</span><span id="r-total">30 天</span></p>
+          <p class="slip-note">一次只能使用一張；全活動共 200 張，發完為止。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 下載 ── -->
+    <section class="dl" id="download" aria-labelledby="dl-title">
+      <div class="grid">
+        <div class="dl-note" data-reveal>
+          <p>iPhone 版在 App Store 免費下載。Android 版正在 Google Play 封閉測試，填表單加入測試後一樣能參加。</p>
+          <p>邀請人請先把 Foci 更新到 1.2.13 以上的版本。</p>
+        </div>
+        <div class="reply" data-reveal style="--d: 100ms">
+          <div>
+            <h2 id="dl-title">下載 Foci</h2>
+            <p class="reply-sub">下載後註冊，在「從哪裡知道 Foci」選「朋友介紹」，填朋友給你的邀請碼。</p>
+            <div class="reply-act">
+              <div class="qr-card">
+                <svg class="qr" viewBox="0 0 37 37" role="img" aria-label="App Store 下載 QR code"><use href="#qr-appstore" /></svg>
+                <div>
+                  <p class="qr-title">用 iPhone 相機掃描</p>
+                  <p class="qr-sub">直接開 App Store 下載 Foci</p>
+                  <a class="qr-link" href="https://apps.apple.com/app/apple-store/id6781652664?pt=129044546&amp;ct=referral-202612&amp;mt=8" target="_blank" rel="noopener">或在這台裝置開 App Store</a>
+                </div>
+              </div>
+              <a class="btn dl-touch" href="https://apps.apple.com/app/apple-store/id6781652664?pt=129044546&amp;ct=referral-202612&amp;mt=8" target="_blank" rel="noopener">
+                <svg aria-hidden="true"><use href="#i-apple" /></svg>在 App Store 下載
+              </a>
+              <a class="btn btn-ink" href="https://forms.gle/u3LqRCr6K6Nkoek89" target="_blank" rel="noopener">
+                <svg aria-hidden="true"><use href="#i-play" /></svg>Android 提前體驗
+              </a>
+            </div>
+          </div>
+          <div class="reply-shot">
+            <img src="/assets/screens/iphone-6.5-1.jpg" width="720" height="1558" alt="Foci App 探索頁的截圖：在對的圈子裡遇見對的人" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 完整活動辦法（App 的「完整活動辦法」連到這裡；內容改了要加修改紀錄） ── -->
+    <section class="rules" id="rules" aria-labelledby="rules-title">
+      <div class="grid">
+        <nav class="toc" aria-labelledby="rules-title">
+          <h2 id="rules-title">完整活動辦法</h2>
+          <p class="updated">最後更新：2026 年 12 月 12 日</p>
+          <ol>
+            <li><a href="#r1">1. 活動重點</a></li>
+            <li><a href="#r2">2. 主辦單位</a></li>
+            <li><a href="#r3">3. 參加資格</a></li>
+            <li><a href="#r4">4. 怎樣算成功邀請一位（達標）</a></li>
+            <li><a href="#r5">5. 獎勵</a></li>
+            <li><a href="#r6">6. 體驗券怎麼用</a></li>
+            <li><a href="#r7">7. 隱私與資料保存</a></li>
+            <li><a href="#r8">8. 不當行為與取消資格</a></li>
+            <li><a href="#r9">9. 其他</a></li>
+            <li><a href="#r10">10. 修改紀錄</a></li>
+          </ol>
+        </nav>
+
+        <article class="sheet">
+          <div class="summary">
+            <p>活動期間，朋友註冊 Foci 時填你的邀請碼，並在期限內完成條件，就算成功邀請一位。<strong>每成功邀請 3 位，你拿到一張 VIP 30 天體驗券</strong>；朋友自己完成條件，<strong>也拿到一張 VIP 7 天體驗券</strong>。</p>
+            <p>體驗券期滿自動結束，不會扣款。</p>
+          </div>
+
+          <h3 id="r1">1. 活動重點</h3>
+          <table>
+            <tr><th>填邀請碼的期間</th><td>2026 年 12 月 12 日 00:00 ～ 2027 年 3 月 31 日 23:59</td></tr>
+            <tr><th>達標期限</th><td>2027 年 4 月 7 日 23:59</td></tr>
+            <tr><th>邀請人的獎勵</th><td>每 3 位朋友達標，得一張 VIP 30 天體驗券，每人最多 2 張</td></tr>
+            <tr><th>被邀請人的獎勵</th><td>自己達標，得一張 VIP 7 天體驗券</td></tr>
+            <tr><th>體驗券總數</th><td>200 張（邀請人與被邀請人的券合計），發完為止</td></tr>
+            <tr><th>體驗券啟用期限</th><td>發券後 65 天內</td></tr>
+          </table>
+          <p>本辦法的時間都是台灣時間，並以 Foci 伺服器的紀錄為準。</p>
+
+          <h3 id="r2">2. 主辦單位</h3>
+          <p>Foci 團隊（Foci App 營運者）。聯絡信箱：<a href="mailto:support@foci-app.com">support@foci-app.com</a>。</p>
+
+          <h3 id="r3">3. 參加資格</h3>
+          <ul>
+            <li><strong>邀請人：</strong>Foci 會員，帳號沒有被停權。邀請碼在 App「我的 → 邀請朋友」，請先更新到 1.2.13 以上的版本。</li>
+            <li><strong>被邀請人：</strong>符合《使用條款》資格（年滿 18 歲等）的 Foci 新會員。註冊時在「從哪裡知道 Foci」選「朋友介紹」就能填邀請碼；註冊時沒填，註冊後 7 天內可以到「我的 → 邀請朋友」補填。</li>
+            <li><strong>填碼時間要在活動期間內</strong>（2026/12/12 00:00 ～ 2027/3/31 23:59）。活動開始前或結束後填的邀請碼照樣會記錄，但不參加本活動。</li>
+            <li>每個帳號只能填一次邀請碼，填了不能更改。</li>
+            <li>不能填自己的邀請碼，兩人也不能互相填對方的邀請碼。</li>
+            <li>同一個電子信箱（包含加「+」的別名、Gmail 加「.」的寫法）在本活動只算一次，刪除帳號後重新註冊不會再算一次。</li>
+          </ul>
+
+          <h3 id="r4">4. 怎樣算成功邀請一位（達標）</h3>
+          <p>被邀請人在 <strong>2027 年 4 月 7 日 23:59 前</strong>同時完成下面三項，就算達標：</p>
+          <ol>
+            <li><strong>個人檔案完成度 80% 以上</strong>：下面 9 項至少完成 8 項，和 App「我的」頁顯示的完成度相同。
+              <ul>
+                <li>上傳第 1 張照片、照片達 3 張（算兩項；以通過審核、顯示在個人檔案上的照片為準，同一張重複上傳只算一張）</li>
+                <li>自我介紹、3 個以上興趣、交友目的、身高、城市、工作、約會風格</li>
+              </ul>
+            </li>
+            <li><strong>註冊滿 72 小時（3 天）後，再打開並登入 Foci 一次。</strong></li>
+            <li><strong>通過真人認證</strong>（在 App 內拍一張指定姿勢的自拍，由我們人工審核）。</li>
+          </ol>
+          <p>系統大約每小時檢查一次；邀請人打開「邀請朋友」頁時也會立即檢查。被邀請人可以在「我的 → 邀請朋友」看到自己還差哪幾項。</p>
+
+          <h3 id="r5">5. 獎勵</h3>
+          <ul>
+            <li><strong>邀請人：</strong>每有 3 位朋友達標，得一張「VIP 30 天體驗券」。本活動每人最多 2 張（6 位朋友達標即達上限），之後再邀請的朋友仍然可以拿到自己的券。</li>
+            <li><strong>被邀請人：</strong>自己達標時，得一張「VIP 7 天體驗券」。</li>
+            <li>全活動的體驗券共 200 張（邀請人與被邀請人的券合計），發完為止。發完後「邀請朋友」頁會顯示已發完，之後達標的不再發券。</li>
+            <li>拿到體驗券時，App 會發一則通知（手機需允許 Foci 的推播通知）；券也會列在「我的 → 邀請朋友」。</li>
+            <li>VIP 的權益內容以 App 內的方案介紹為準。</li>
+          </ul>
+
+          <h3 id="r6">6. 體驗券怎麼用</h3>
+          <ul>
+            <li>在「我的 → 邀請朋友」按「啟用」才開始計算。<strong>請在發券後 65 天內啟用</strong>，過期作廢，不能延長。</li>
+            <li>啟用後，從啟用當下起享有 VIP 權益 30 天（被邀請人的券是 7 天），到期自動結束。<strong>體驗券不會扣款，也不會變成自動續訂的訂閱。</strong></li>
+            <li>如果你有還在有效期間的 App Store 或 Google Play 訂閱（包含已關閉自動續訂、但還沒到期的），不能啟用體驗券；請等訂閱期滿，再於啟用期限內啟用。</li>
+            <li>一次只能使用一張。手上有兩張時，第一張到期後再啟用第二張。</li>
+            <li>體驗券綁定在你的 Foci 帳號，iOS 與 Android 都能使用；不能轉讓或出售，也不能兌換現金或其他商品。</li>
+          </ul>
+
+          <h3 id="r7">7. 隱私與資料保存</h3>
+          <ul>
+            <li>邀請人只看得到「幾位朋友填了邀請碼、幾位達標」，看不到是誰，也看不到朋友的個人檔案完成到什麼程度。</li>
+            <li>為了防止重複領取，被邀請人達標時，我們會記下他電子信箱經雜湊處理後的值（無法還原成信箱）。填邀請碼時，我們也會比對雙方最近 30 天登入過的 IP 位址，相同時只標記給審核人員判斷，不會自動取消。</li>
+            <li>本活動的邀請關係、達標狀態、信箱雜湊值與體驗券紀錄，<strong>保存到達標期限後 180 天（約 2027 年 10 月 4 日）</strong>，用來處理爭議與防止重複領取，之後刪除。</li>
+            <li>邀請人刪除帳號時，他的邀請紀錄與體驗券一併刪除。被邀請人刪除帳號時，紀錄不再連結到他的帳號，只留下雜湊值到上述期限屆滿；達標前就刪除帳號的，這一位不算。</li>
+            <li>啟用體驗券時，我們會把你的帳號識別碼、方案與體驗期限傳給訂閱管理服務 RevenueCat。其他說明見<a href="/privacy/">《隱私權政策》</a>。</li>
+          </ul>
+
+          <h3 id="r8">8. 不當行為與取消資格</h3>
+          <ul>
+            <li>以假帳號、一人多個帳號、冒用他人照片或身分、自動化程式或其他不正當方式參加者，該筆邀請不算；已發的體驗券作廢，已啟用的我們得收回權益，並得依<a href="/terms/">《使用條款》</a>停權。</li>
+            <li>被邀請人在達標前被停權，這一位不算；達標後 30 天內被停權，這一位的邀請作廢，邀請人之後的張數照剩下的達標人數計算。</li>
+            <li>帳號被停權時，手上還沒啟用的體驗券一併作廢。</li>
+          </ul>
+
+          <h3 id="r9">9. 其他</h3>
+          <ul>
+            <li>我們得因營運、法令或安全需要，修改、暫停或提前結束本活動。修改時會更新本頁，App「邀請朋友」頁也會顯示最新的條件。修改只影響還沒達標的邀請；已經發出的體驗券，照發券當時的方案、天數與啟用期限。</li>
+            <li>活動提前結束時，還沒達標的邀請不再計算。</li>
+            <li>因系統、網路或第三方服務（例如 App Store、Google Play、RevenueCat）異常而無法填碼、發券或啟用時，我們會盡快修復；有疑問請來信，我們會依伺服器紀錄處理。</li>
+            <li>Apple Inc. 與 Google LLC 不是本活動的贊助者，也沒有以任何方式參與本活動。</li>
+            <li>本辦法沒有寫到的事項，依 Foci <a href="/terms/">《使用條款》</a>與<a href="/privacy/">《隱私權政策》</a>辦理。</li>
+          </ul>
+
+          <h3 id="r10">10. 修改紀錄</h3>
+          <table>
+            <tr><th>2026 年 12 月 12 日</th><td>發布</td></tr>
+            <tr><th>2026 年 12 月 12 日</th><td>活動開始時間由原訂的 12 月 18 日 00:00 提前為 12 月 12 日 00:00，其他內容不變</td></tr>
+          </table>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── 頁尾：明信片背面 ── -->
+  <footer class="foot">
+    <div class="grid">
+      <div class="card">
+        <div class="card-msg">
+          <h2>有問題，寫信給我們</h2>
+          <p>填碼、達標或體驗券有疑問，來信時附上你的 Foci 暱稱，我們會依伺服器紀錄處理。</p>
+        </div>
+        <div class="card-addr">
+          <div class="stamp" aria-hidden="true">
+            <img src="/assets/stickers/cat-thanks.png" width="160" height="160" alt="" loading="lazy" />
+            Foci
+          </div>
+          <ul>
+            <li><a href="mailto:support@foci-app.com">support@foci-app.com</a></li>
+            <li><a href="/support/">支援中心</a></li>
+            <li><a href="/terms/">使用條款</a></li>
+            <li><a href="/privacy/">隱私權政策</a></li>
+            <li><a href="/">Foci 首頁</a></li>
+          </ul>
+        </div>
+        <p class="imprint">© 2026 Foci ・ 本頁為 Foci「邀朋友，一起拿 VIP」推薦活動的活動辦法 ・ 頁面中的人物與 App 畫面皆為示意</p>
+      </div>
     </div>
+  </footer>
 
-    <h2>1. 活動重點</h2>
-    <table>
-      <tr><th>填邀請碼的期間</th><td>2026 年 12 月 12 日 00:00 ～ 2027 年 3 月 31 日 23:59</td></tr>
-      <tr><th>達標期限</th><td>2027 年 4 月 7 日 23:59</td></tr>
-      <tr><th>邀請人的獎勵</th><td>每 3 位朋友達標，得一張 VIP 30 天體驗券，每人最多 2 張</td></tr>
-      <tr><th>被邀請人的獎勵</th><td>自己達標，得一張 VIP 7 天體驗券</td></tr>
-      <tr><th>體驗券總數</th><td>200 張（邀請人與被邀請人的券合計），發完為止</td></tr>
-      <tr><th>體驗券啟用期限</th><td>發券後 65 天內</td></tr>
-    </table>
-    <p>本辦法的時間都是台灣時間，並以 Foci 伺服器的紀錄為準。</p>
+  <script>
+    (function () {
+      var APP_STORE = 'https://apps.apple.com/app/apple-store/id6781652664?pt=129044546&ct=referral-202612&mt=8';
 
-    <h2>2. 主辦單位</h2>
-    <p>Foci 團隊（Foci App 營運者）。聯絡信箱：<a href="mailto:support@foci-app.com">support@foci-app.com</a>。</p>
+      /* iPhone／iPad 上首屏的「下載 Foci」直接開 App Store；其他裝置捲到下載區（有 Android 與 QR code） */
+      var ua = navigator.userAgent;
+      var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var heroBtn = document.getElementById('hero-dl');
+      if (isIOS && heroBtn) {
+        heroBtn.href = APP_STORE;
+        heroBtn.target = '_blank';
+        heroBtn.rel = 'noopener';
+      }
 
-    <h2>3. 參加資格</h2>
-    <ul>
-      <li><strong>邀請人：</strong>Foci 會員，帳號沒有被停權。邀請碼在 App「我的 → 邀請朋友」，請先更新到 1.2.13 以上的版本。</li>
-      <li><strong>被邀請人：</strong>符合《使用條款》資格（年滿 18 歲等）的 Foci 新會員。註冊時在「從哪裡知道 Foci」選「朋友介紹」就能填邀請碼；註冊時沒填，註冊後 7 天內可以到「我的 → 邀請朋友」補填。</li>
-      <li><strong>填碼時間要在活動期間內</strong>（2026/12/12 00:00 ～ 2027/3/31 23:59）。活動開始前或結束後填的邀請碼照樣會記錄，但不參加本活動。</li>
-      <li>每個帳號只能填一次邀請碼，填了不能更改。</li>
-      <li>不能填自己的邀請碼，兩人也不能互相填對方的邀請碼。</li>
-      <li>同一個電子信箱（包含加「+」的別名、Gmail 加「.」的寫法）在本活動只算一次，刪除帳號後重新註冊不會再算一次。</li>
-    </ul>
+      /* 填碼倒數：以台灣時間 2027/3/31 23:59:59 為準 */
+      var END = Date.parse('2027-03-31T23:59:59+08:00');
+      var DAY = 86400000;
+      var cd = document.getElementById('countdown');
+      if (cd) {
+        var left = END - Date.now();
+        if (left <= 0) cd.textContent = '填邀請碼的期間已結束';
+        else if (left <= DAY) cd.textContent = '今天是填邀請碼的最後一天';
+        else cd.innerHTML = '填邀請碼還有<b>' + Math.ceil(left / DAY) + '</b>天';
+      }
 
-    <h2>4. 怎樣算成功邀請一位（達標）</h2>
-    <p>被邀請人在 <strong>2027 年 4 月 7 日 23:59 前</strong>同時完成下面三項，就算達標：</p>
-    <ol>
-      <li><strong>個人檔案完成度 80% 以上</strong>：下面 9 項至少完成 8 項，和 App「我的」頁顯示的完成度相同。
-        <ul>
-          <li>上傳第 1 張照片、照片達 3 張（算兩項；以通過審核、顯示在個人檔案上的照片為準，同一張重複上傳只算一張）</li>
-          <li>自我介紹、3 個以上興趣、交友目的、身高、城市、工作、約會風格</li>
-        </ul>
-      </li>
-      <li><strong>註冊滿 72 小時（3 天）後，再打開並登入 Foci 一次。</strong></li>
-      <li><strong>通過真人認證</strong>（在 App 內拍一張指定姿勢的自拍，由我們人工審核）。</li>
-    </ol>
-    <p>系統大約每小時檢查一次；邀請人打開「邀請朋友」頁時也會立即檢查。被邀請人可以在「我的 → 邀請朋友」看到自己還差哪幾項。</p>
+      /* 試算：每 3 位達標一張 VIP 30 天，每人最多 2 張；朋友各自拿 VIP 7 天 */
+      var PER = 3, CAP = 2, DAYS = 30, MAX_N = 9;
+      var n = 3;
+      var faces = Array.prototype.slice.call(document.querySelectorAll('.faces img'));
+      var $ = function (id) { return document.getElementById(id); };
+      var minus = $('minus'), plus = $('plus'), totalEl = $('total');
+      function render(animate) {
+        var k = Math.min(Math.floor(n / PER), CAP);
+        var total = k * DAYS;
+        var next = k >= CAP ? null : PER - (n % PER);
+        $('n-out').textContent = n + ' 位朋友達標';
+        $('r-n').textContent = n + ' 位';
+        $('r-k').textContent = k + ' 張' + (k >= CAP ? '（上限）' : '');
+        $('r-next').textContent = next === null ? '已拿滿' : next + ' 位';
+        $('r-f').textContent = n + ' 張';
+        $('r-total').textContent = total + ' 天';
+        totalEl.textContent = total;
+        var cap;
+        if (k === 0) cap = n === 0 ? '還沒有朋友達標。3 位朋友達標就換到第一張。' : '再 ' + next + ' 位朋友達標，就換到第一張 VIP 30 天。';
+        else if (k < CAP) cap = '你拿到 1 張 VIP 30 天體驗券。再 ' + next + ' 位朋友達標換第二張。';
+        else cap = '你拿到 2 張 VIP 30 天體驗券，已到每人上限；之後的朋友照樣拿自己的 7 天。';
+        $('total-cap').textContent = cap;
+        faces.forEach(function (img, i) { img.classList.toggle('on', i < n); });
+        minus.disabled = n <= 0;
+        plus.disabled = n >= MAX_N;
+        if (animate) {
+          totalEl.classList.remove('bump');
+          void totalEl.offsetWidth;
+          totalEl.classList.add('bump');
+        }
+      }
+      minus.addEventListener('click', function () { if (n > 0) { n -= 1; render(true); } });
+      plus.addEventListener('click', function () { if (n < MAX_N) { n += 1; render(true); } });
+      render(false);
 
-    <h2>5. 獎勵</h2>
-    <ul>
-      <li><strong>邀請人：</strong>每有 3 位朋友達標，得一張「VIP 30 天體驗券」。本活動每人最多 2 張（6 位朋友達標即達上限），之後再邀請的朋友仍然可以拿到自己的券。</li>
-      <li><strong>被邀請人：</strong>自己達標時，得一張「VIP 7 天體驗券」。</li>
-      <li>全活動的體驗券共 200 張（邀請人與被邀請人的券合計），發完為止。發完後「邀請朋友」頁會顯示已發完，之後達標的不再發券。</li>
-      <li>拿到體驗券時，App 會發一則通知（手機需允許 Foci 的推播通知）；券也會列在「我的 → 邀請朋友」。</li>
-      <li>VIP 的權益內容以 App 內的方案介紹為準。</li>
-    </ul>
-
-    <h2>6. 體驗券怎麼用</h2>
-    <ul>
-      <li>在「我的 → 邀請朋友」按「啟用」才開始計算。<strong>請在發券後 65 天內啟用</strong>，過期作廢，不能延長。</li>
-      <li>啟用後，從啟用當下起享有 VIP 權益 30 天（被邀請人的券是 7 天），到期自動結束。<strong>體驗券不會扣款，也不會變成自動續訂的訂閱。</strong></li>
-      <li>如果你有還在有效期間的 App Store 或 Google Play 訂閱（包含已關閉自動續訂、但還沒到期的），不能啟用體驗券；請等訂閱期滿，再於啟用期限內啟用。</li>
-      <li>一次只能使用一張。手上有兩張時，第一張到期後再啟用第二張。</li>
-      <li>體驗券綁定在你的 Foci 帳號，iOS 與 Android 都能使用；不能轉讓或出售，也不能兌換現金或其他商品。</li>
-    </ul>
-
-    <h2>7. 隱私與資料保存</h2>
-    <ul>
-      <li>邀請人只看得到「幾位朋友填了邀請碼、幾位達標」，看不到是誰，也看不到朋友的個人檔案完成到什麼程度。</li>
-      <li>為了防止重複領取，被邀請人達標時，我們會記下他電子信箱經雜湊處理後的值（無法還原成信箱）。填邀請碼時，我們也會比對雙方最近 30 天登入過的 IP 位址，相同時只標記給審核人員判斷，不會自動取消。</li>
-      <li>本活動的邀請關係、達標狀態、信箱雜湊值與體驗券紀錄，<strong>保存到達標期限後 180 天（約 2027 年 10 月 4 日）</strong>，用來處理爭議與防止重複領取，之後刪除。</li>
-      <li>邀請人刪除帳號時，他的邀請紀錄與體驗券一併刪除。被邀請人刪除帳號時，紀錄不再連結到他的帳號，只留下雜湊值到上述期限屆滿；達標前就刪除帳號的，這一位不算。</li>
-      <li>啟用體驗券時，我們會把你的帳號識別碼、方案與體驗期限傳給訂閱管理服務 RevenueCat。其他說明見<a href="/privacy/">《隱私權政策》</a>。</li>
-    </ul>
-
-    <h2>8. 不當行為與取消資格</h2>
-    <ul>
-      <li>以假帳號、一人多個帳號、冒用他人照片或身分、自動化程式或其他不正當方式參加者，該筆邀請不算；已發的體驗券作廢，已啟用的我們得收回權益，並得依<a href="/terms/">《使用條款》</a>停權。</li>
-      <li>被邀請人在達標前被停權，這一位不算；達標後 30 天內被停權，這一位的邀請作廢，邀請人之後的張數照剩下的達標人數計算。</li>
-      <li>帳號被停權時，手上還沒啟用的體驗券一併作廢。</li>
-    </ul>
-
-    <h2>9. 其他</h2>
-    <ul>
-      <li>我們得因營運、法令或安全需要，修改、暫停或提前結束本活動。修改時會更新本頁，App「邀請朋友」頁也會顯示最新的條件。修改只影響還沒達標的邀請；已經發出的體驗券，照發券當時的方案、天數與啟用期限。</li>
-      <li>活動提前結束時，還沒達標的邀請不再計算。</li>
-      <li>因系統、網路或第三方服務（例如 App Store、Google Play、RevenueCat）異常而無法填碼、發券或啟用時，我們會盡快修復；有疑問請來信，我們會依伺服器紀錄處理。</li>
-      <li>Apple Inc. 與 Google LLC 不是本活動的贊助者，也沒有以任何方式參與本活動。</li>
-      <li>本辦法沒有寫到的事項，依 Foci <a href="/terms/">《使用條款》</a>與<a href="/privacy/">《隱私權政策》</a>辦理。</li>
-    </ul>
-
-    <h2>10. 修改紀錄</h2>
-    <table>
-      <tr><th>2026 年 12 月 12 日</th><td>發布</td></tr>
-      <tr><th>2026 年 12 月 12 日</th><td>活動開始時間由原訂的 12 月 18 日 00:00 提前為 12 月 12 日 00:00，其他內容不變</td></tr>
-    </table>
-
-    <footer>
-      © 2026 Foci. 本頁為 Foci「邀朋友，一起拿 VIP」推薦活動的活動辦法。如有疑問請聯絡：<a href="mailto:support@foci-app.com">support@foci-app.com</a>。
-    </footer>
-  </div>
+      /* 進場：每個區塊的元素依序浮上來，只跑一次 */
+      var items = document.querySelectorAll('[data-reveal]');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+      items.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
 </body>
 </html>
