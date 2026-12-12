@@ -894,13 +894,17 @@
   <script>
     (function () {
       var APP_STORE = 'https://apps.apple.com/app/apple-store/id6781652664?pt=129044546&ct=referral-202612&mt=8';
+      var GOOGLE_PLAY = 'https://play.google.com/store/apps/details?id=com.fociapp.foci&referrer=utm_source%3Dwebsite%26utm_campaign%3Dreferral-202612';
 
-      /* iPhone／iPad 上首屏的「下載 Foci」直接開 App Store；其他裝置捲到下載區（有 Android 與 QR code） */
+      /* 首屏的「下載 Foci」：iPhone／iPad 直接開 App Store、Android 直接開 Google Play；
+         其他裝置捲到下載區（兩個商店的 QR code） */
       var ua = navigator.userAgent;
       var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/i.test(ua);
       var heroBtn = document.getElementById('hero-dl');
-      if (isIOS && heroBtn) {
-        heroBtn.href = APP_STORE;
+      var storeUrl = isIOS ? APP_STORE : isAndroid ? GOOGLE_PLAY : null;
+      if (storeUrl && heroBtn) {
+        heroBtn.href = storeUrl;
         heroBtn.target = '_blank';
         heroBtn.rel = 'noopener';
       }

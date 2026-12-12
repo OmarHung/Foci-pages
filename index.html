@@ -751,7 +751,7 @@
       <a class="opt" href="#safety">安心設計</a>
       <a href="#plans">方案</a>
       <a href="#faq">常見問題</a>
-      <a class="btn btn-sm" href="https://apps.apple.com/tw/app/id6781652664" target="_blank" rel="noopener">下載 App</a>
+      <a class="btn btn-sm" id="nav-dl" href="#download">下載 App</a>
     </nav>
   </header>
 
@@ -1317,6 +1317,28 @@
     <p class="right">© 2026 Foci ・ <a href="/privacy/">隱私權政策</a></p>
   </footer>
 
+  <script>
+  /* 頁首「下載 App」：iPhone／iPad 直接開 App Store、Android 直接開 Google Play，其他裝置捲到下載區（兩個商店都有） */
+  (function () {
+    var STORE = {
+      ios: 'https://apps.apple.com/tw/app/id6781652664',
+      android: 'https://play.google.com/store/apps/details?id=com.fociapp.foci&referrer=utm_source%3Dwebsite%26utm_campaign%3Dhome'
+    };
+    try {
+      var ua = navigator.userAgent;
+      var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/i.test(ua);
+      var btn = document.getElementById('nav-dl');
+      var url = isIOS ? STORE.ios : isAndroid ? STORE.android : null;
+      if (!btn || !url) return;
+      btn.href = url;
+      btn.target = '_blank';
+      btn.rel = 'noopener';
+    } catch (err) {
+      // 判斷不了就照原本捲到下載區
+    }
+  })();
+  </script>
   <script>
   (function () {
     var root = document.documentElement;

@@ -647,7 +647,7 @@
       <a class="opt" href="#safety">安心設計</a>
       <a href="#plans">方案</a>
       <a href="#faq">常見問題</a>
-      <a class="btn btn-sm dl-touch" href="https://apps.apple.com/app/apple-store/id6781652664?pt=129044546&amp;ct=google-search&amp;mt=8" target="_blank" rel="noopener">下載 App</a>
+      <a class="btn btn-sm dl-touch" id="nav-dl" href="https://apps.apple.com/app/apple-store/id6781652664?pt=129044546&amp;ct=google-search&amp;mt=8" target="_blank" rel="noopener">下載 App</a>
       <a class="btn btn-sm dl-desk" href="#download">下載 App</a>
     </nav>
   </header>
@@ -1118,6 +1118,18 @@
     <p class="right">© 2026 Foci ・ <a href="/privacy/">隱私權政策</a></p>
   </footer>
 
+  <script>
+  /* 頁首「下載 App」預設開 App Store；Android 手機改開 Google Play（電腦版顯示的是捲到 QR code 的那顆） */
+  (function () {
+    var PLAY = 'https://play.google.com/store/apps/details?id=com.fociapp.foci&referrer=utm_source%3Dwebsite%26utm_campaign%3Dgoogle-search';
+    try {
+      var btn = document.getElementById('nav-dl');
+      if (btn && /Android/i.test(navigator.userAgent)) btn.href = PLAY;
+    } catch (err) {
+      // 判斷不了就照原本開 App Store
+    }
+  })();
+  </script>
   <script>
   /* 廣告來源換 App Store 按鈕的活動代碼與自訂產品頁：
      /start/?ct=meta-202612-female&ppid=<自訂產品頁 id>#safety
