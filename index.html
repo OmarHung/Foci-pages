@@ -132,7 +132,7 @@
       "name": "圈內聊天別人看得到我是誰嗎？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "預設看不到。圈內聊天只顯示你名字的第一個字和模糊頭像；只有已經和你配對的人，或用每月額度解鎖你的付費會員，才看得到你的名字與頭像。不想被解鎖，可以在圈內聊天右上角關掉「允許圈友解鎖我」。"
+        "text": "預設看不到。圈內聊天只顯示你名字的第一個字和模糊頭像；只有已經和你配對的人看得到你的名字與頭像。想讓圈友認識你，可以在圈內聊天右上角打開「在這個圈公開我的個人檔案」，每個圈分開設定，隨時可以關掉。"
       }
     },
     {
@@ -508,9 +508,6 @@
     .s-input div { flex: 1; height: 38px; display: flex; align-items: center; padding: 0 14px; border-radius: 999px; background: #F6F5F3; border: 1px solid rgba(42,36,34,.1); color: var(--muted); font-size: 14px; }
     .s-input i { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; }
     .s-input i .ico { fill: currentColor; stroke: none; }
-    .s-banner { display: flex; align-items: center; gap: 6px; margin: 10px 12px 0; padding: 7px 12px; border-radius: 999px; background: var(--gold-soft); color: var(--gold-ink); font-size: 12px; font-weight: 600; }
-    .s-banner .ico { width: 14px; height: 14px; flex: none; }
-    .s-banner em { margin-left: auto; font-style: normal; font-weight: 700; }
     .s-row { display: flex; align-items: flex-start; gap: 8px; }
     .s-row > div { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; max-width: 82%; }
     .s-row .s-msg { max-width: 100%; }
@@ -918,7 +915,7 @@
           </div>
           <div class="show-texts" data-reveal>
             <p class="is-on" data-k="circles">興趣、身份、地區都有圈，有些圈設了加入條件，例如只限女性。先加入你在意的圈子，再在圈子裡滑卡。</p>
-            <p data-k="circlechat">同一個圈的人可以一起聊天。大家預設只顯示名字的第一個字和模糊頭像，聊得來再互相認識；付費會員每月可以解鎖幾位圈友的名字與頭像。</p>
+            <p data-k="circlechat">同一個圈的人可以一起聊天。大家預設只顯示名字的第一個字和模糊頭像，聊得來再互相認識；想讓圈友認識你，可以在那個圈公開個人檔案。</p>
             <p data-k="explore">在你加入的圈子裡滑卡。卡片上有距離、城市、自我介紹和興趣標籤，喜歡就按愛心，雙方都喜歡就配對成功。</p>
             <p data-k="profile">身高、職業、學校、感情狀況、語言，往下滑一次看完。先讀懂一個人，再決定要不要按喜歡。</p>
             <p data-k="chat">聊天室第一行寫著你們在哪個圈配對，輸入框上方有現成的破冰問句，點一下就送出。</p>
@@ -984,7 +981,6 @@
                 <div><b>瑜伽冥想</b><span>圈內聊天</span></div>
                 <svg class="ico gear" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/></svg>
               </div>
-              <p class="s-banner"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.6 9.6 0 0 1 12 6c5 0 9 6 9 6a16.6 16.6 0 0 1-3.2 3.8M6.6 6.6C4.3 8.2 3 12 3 12s4 6 9 6c1.6 0 3-.4 4.3-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>點圈友的頭像，解鎖名字與頭像<em>本月剩 3 次</em></p>
               <div class="s-msgs">
                 <div class="s-row">
                   <span class="s-av masked"><img src="assets/people/siyu.jpg" width="720" height="987" loading="lazy" alt="" /></span>
@@ -1217,14 +1213,14 @@
             <button class="plan-name" type="button" aria-expanded="true" aria-controls="plan-vip" data-p="vip">VIP</button>
             <div class="plan-panel is-on" id="plan-vip">
               <p class="plan-figure"><b>8</b><span>個交友圈</span></p>
-              <p>每天滑 80 張卡，直接看到誰已經喜歡你。另有進階篩選、無痕瀏覽、10 筆滑卡記錄、3 組 VIP 專屬貼圖，每月 5 次 Super Like 和 3 次 Boost，以及每月解鎖 3 位圈友的名字與頭像。</p>
+              <p>每天滑 80 張卡，直接看到誰已經喜歡你。另有進階篩選、無痕瀏覽、10 筆滑卡記錄、3 組 VIP 專屬貼圖，每月 5 次 Super Like 和 3 次 Boost；在圈內聊天點開公開個人檔案的圈友，也能直接喜歡或跳過。</p>
             </div>
           </div>
           <div class="plan">
             <button class="plan-name" type="button" aria-expanded="false" aria-controls="plan-plus" data-p="plus">VIP+</button>
             <div class="plan-panel" id="plan-plus">
               <p class="plan-figure"><b>不限</b><span>交友圈數量</span></p>
-              <p>包含所有 VIP 權益，滑卡不限次數，每月 15 次 Super Like、每週 3 次 Boost、每月解鎖 20 位圈友，推薦排序也會優先讓你被看見。</p>
+              <p>包含所有 VIP 權益，滑卡不限次數，每月 15 次 Super Like、每週 3 次 Boost，推薦排序也會優先讓你被看見。</p>
             </div>
           </div>
           <p class="plan-note">VIP 與 VIP+ 透過 App Store 或 Google Play 訂閱，可選 1、3 或 12 個月，價格以 App 內顯示為準，可隨時在 App Store 或 Google Play 的訂閱設定中取消。</p>
@@ -1274,7 +1270,7 @@
           </details>
           <details name="faq">
             <summary>圈內聊天別人看得到我是誰嗎？<i class="pm" aria-hidden="true"></i></summary>
-            <div class="answer"><p>預設看不到。圈內聊天只顯示你名字的第一個字和模糊頭像；只有已經和你配對的人，或用每月額度解鎖你的付費會員，才看得到你的名字與頭像。不想被解鎖，可以在圈內聊天右上角關掉「允許圈友解鎖我」。</p></div>
+            <div class="answer"><p>預設看不到。圈內聊天只顯示你名字的第一個字和模糊頭像；只有已經和你配對的人看得到你的名字與頭像。想讓圈友認識你，可以在圈內聊天右上角打開「在這個圈公開我的個人檔案」，每個圈分開設定，隨時可以關掉。</p></div>
           </details>
           <details name="faq">
             <summary>怎麼刪除帳號？<i class="pm" aria-hidden="true"></i></summary>
