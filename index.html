@@ -264,6 +264,7 @@
     .hero h1 { font-size: var(--step-display); line-height: 1.08; }
     .hero h1 span { display: block; }
     .lead { font-size: var(--step-lead); line-height: 1.65; margin-top: 32px; max-width: 29em; }
+    .nowrap { white-space: nowrap; } /* 一句話不要從中間斷開（例如「和一／個人」） */
     .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 36px; }
 
     /* 圈子選擇器（App 介面片段） */
@@ -282,30 +283,78 @@
     .chip svg { width: 14px; height: 14px; display: none; }
     .chip[aria-pressed="true"] { background: var(--accent-soft); border-color: rgba(190,70,54,.45); color: var(--accent-press); font-weight: 600; }
     .chip[aria-pressed="true"] svg { display: block; }
-    .picker-result { margin-top: 18px; font-size: var(--step-body); }
-    .picker-result b { font-weight: 600; }
-    .picker-note { min-height: 22px; margin-top: 6px; font-size: 14px; color: var(--accent-strong); }
-
-    /* 首屏右側：App 探索頁的卡片堆，直接放在頁面上 */
+    /* 首屏右側：交集圖（照 App 交友圈分頁 circle-hero.tsx）＋交換日記（照 diary-round.tsx），並排直接放在頁面上 */
     .hero-stage {
-      grid-column: 7 / 13; grid-row: 1 / 3; position: relative;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+      grid-column: 7 / 13; grid-row: 1 / 3;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
       padding: 24px 0;
     }
-    .deck { --back: translateX(28px) rotate(5deg) scale(.95); position: relative; width: min(372px, 100%); aspect-ratio: 340 / 466; }
-    .pcard {
-      position: absolute; inset: 0; border-radius: 26px; overflow: hidden; background: #2A2422; color: #fff;
-      opacity: 0; visibility: hidden; pointer-events: none; transform: var(--back); transform-origin: 50% 100%;
-      box-shadow: 0 18px 40px rgba(42,36,34,.16); /* taste-skill-ignore：App 卡片本身的陰影 */
-      transition: opacity .6s var(--ease), transform .6s var(--ease), visibility 0s linear .6s;
+    .hero-venn { flex: 1 1 0; min-width: 0; max-width: 420px; margin: 0; }
+    .hero-diary { flex: 0 0 280px; margin: 0; }
+    .venn-cap { margin-top: 12px; }
+
+    /* 交集圖：位置照 App 的 vennLayout（以 358 寬設計，等比例縮放），由 script 依選的圈排 */
+    .venn { position: relative; width: 100%; aspect-ratio: 358 / 278; }
+    .v-disc { position: absolute; aspect-ratio: 1; }
+    .v-ring { display: block; width: 100%; height: 100%; padding: 4px; border-radius: 50%; background: var(--bg); } /* 外框用頁面底色：疊在一起時看得出一片片 */
+    .v-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: var(--surface-2); }
+    .v-disc.is-new .v-ring { animation: disc-in .5s var(--ease) both; }
+    @keyframes disc-in { from { opacity: 0; transform: scale(.86); } }
+    /* 平常慢慢飄（App 的 circle-motion），每個圈的速度不同 */
+    .venn.is-moving .v-disc { animation: drift 10s ease-in-out infinite; }
+    .venn.is-moving .v-disc:nth-child(2) { animation-duration: 12s; animation-delay: -4s; }
+    .venn.is-moving .v-disc:nth-child(3) { animation-duration: 11s; animation-delay: -7s; }
+    @keyframes drift { 0%, 100% { transform: translate(0, 0); } 35% { transform: translate(3px, -5px); } 70% { transform: translate(-3px, 3px); } }
+    .v-empty { position: absolute; aspect-ratio: 1; border-radius: 50%; border: 2px dashed rgba(42,36,34,.28); background: #FBF8F4; }
+    .v-more { position: absolute; aspect-ratio: 1; padding: 4px; border-radius: 50%; background: var(--bg); z-index: 4; }
+    .v-more b { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: var(--ink); color: var(--surface); font-family: var(--serif); font-size: 20px; }
+    .v-you {
+      position: absolute; aspect-ratio: 1; z-index: 6; display: grid; place-items: center; border-radius: 50%;
+      background: var(--accent-strong); border: 3px solid #fff; color: #fff; font-family: var(--serif); font-weight: 700; font-size: 20px;
+      box-shadow: 0 4px 8px rgba(42,36,34,.14); /* taste-skill-ignore：App 交集圖大頭照的陰影 */
     }
-    .pcard.is-on { z-index: 2; opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition: opacity .6s var(--ease), transform .6s var(--ease), visibility 0s; }
-    .pcard.is-next { z-index: 1; opacity: 1; visibility: visible; transition: opacity .6s var(--ease), transform .6s var(--ease), visibility 0s; }
-    .pcard.is-next .pcard-info { visibility: hidden; }
-    .pcard.is-next img { filter: brightness(.8); }
-    .pcard.is-out { z-index: 3; transform: translateX(-56px) rotate(-7deg); }
-    .pcard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1); transition: transform 7s linear; }
-    .pcard.is-on img { transform: scale(1.06); }
+    .v-label {
+      position: absolute; z-index: 7; display: inline-flex; flex-direction: column; padding: 5px 12px 6px; border-radius: 14px;
+      background: #fff; font-size: 13px; font-weight: 600; line-height: 1.35; white-space: nowrap;
+      box-shadow: 0 4px 8px rgba(42,36,34,.10); /* taste-skill-ignore：App 圈名標籤的陰影 */
+    }
+    .v-label small { font-size: 12px; font-weight: 400; color: var(--muted); }
+    .v-label.center { transform: translateX(-50%); align-items: center; }
+    .venn-title { font-family: var(--serif); font-weight: 700; font-size: clamp(20px, 1.6vw, 24px); line-height: 1.35; }
+    /* 和你同圈的人：頭像疊在一起（最多 5 張）＋名字 */
+    .picker-result { display: flex; align-items: center; flex-wrap: wrap; row-gap: 6px; margin-top: 10px; font-size: var(--step-body); }
+    .picker-result b { font-weight: 600; }
+    .faces { display: inline-flex; flex: none; margin-right: 12px; }
+    .faces img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; object-position: center 25%; border: 2px solid var(--bg); }
+    .faces img + img { margin-left: -10px; }
+
+    /* 交換日記：一次交換＝兩封信放在同一塊底色裡（App 的 PAPER_COLORS） */
+    .diary { background: #fff; border-radius: 22px; overflow: hidden; }
+    .d-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; }
+    .d-av { width: 36px; height: 36px; flex: none; border-radius: 50%; overflow: hidden; background: #E8E2DC; }
+    .d-av img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; filter: blur(4px); transform: scale(1.2); } /* 配對前只有模糊照片 */
+    .d-head b { display: block; font-family: var(--serif); font-size: 16px; line-height: 1.25; }
+    .d-head span { display: block; font-size: 12px; color: var(--muted); }
+    .d-round { display: flex; flex-direction: column; gap: 6px; margin: 0 8px 8px; padding: 8px; border-radius: 20px; background: rgba(42,36,34,.055); }
+    .d-round-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 2px 6px 0; font-size: 12px; color: var(--muted); }
+    .d-round-head b { font-family: var(--serif); font-size: 14px; color: var(--ink); }
+    .letter { position: relative; overflow: hidden; padding: 12px 14px 4px 34px; border-radius: 14px; background: #FFFDF8; border: 1px solid rgba(42,36,34,.10); }
+    .letter::before { content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; left: 23px; width: 1.5px; background: rgba(198,78,62,.35); } /* 信紙左邊的紅線 */
+    .l-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+    .l-head b { font-family: var(--serif); font-size: 13px; }
+    .l-tags { margin-top: 2px; font-size: 12px; color: var(--accent-strong); }
+    /* 橫線紙：每 26px（一行字）畫一條線，畫滿整張紙的寬度；線用一小塊 SVG 重複鋪 */
+    .l-body {
+      margin: 6px -14px 0 -34px; padding: 0 14px 0 34px; font-size: 14px; line-height: 26px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='26'%3E%3Crect y='25' width='8' height='1' fill='%233D6E9E' fill-opacity='.16'/%3E%3C/svg%3E") 0 0 / 8px 26px repeat;
+    }
+    .l-sign { text-align: right; font-family: var(--serif); font-size: 13px; color: var(--muted); }
+    .d-swap { display: grid; place-items: center; height: 18px; color: var(--muted); }
+    .d-swap svg { width: 16px; height: 16px; }
+    .diary-cap { margin-top: 16px; }
+    .diary-cap b { display: block; font-family: var(--serif); font-size: clamp(20px, 1.6vw, 24px); line-height: 1.35; }
+    .diary-cap span { display: block; margin-top: 4px; font-size: var(--step-small); line-height: 1.6; color: var(--muted); }
+
     .pcard-info {
       position: absolute; left: 0; right: 0; bottom: 0; padding: 72px 18px 18px;
       background: linear-gradient(to top, rgba(20,14,12,.86) 0%, rgba(20,14,12,.55) 55%, rgba(20,14,12,0) 100%); /* taste-skill-ignore：照片上文字的中性遮罩 */
@@ -317,20 +366,7 @@
     .pcard-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
     .pcard-tags span { display: inline-flex; align-items: center; min-height: 28px; padding: 0 11px; border-radius: 999px; font-size: 13px; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.28); }
     .pcard-tags .shared { background: var(--gold-soft); border-color: var(--gold-soft); color: var(--gold-ink); font-weight: 600; }
-    .pcard-empty { display: grid; place-items: center; text-align: center; padding: 32px; background: #fff; color: var(--ink); }
-    .pcard-empty p { font-family: var(--serif); font-weight: 700; font-size: 22px; line-height: 1.4; }
-
-    /* 探索頁的跳過／喜歡按鈕 */
-    .deck-actions { display: flex; align-items: center; gap: 22px; }
-    .act { display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; transition: transform .15s var(--ease), background-color .2s var(--ease); }
-    .act svg { width: 26px; height: 26px; }
-    .act-pass { width: 58px; height: 58px; background: #fff; color: var(--ink); border: 1px solid rgba(42,36,34,.14); }
-    .act-like { width: 70px; height: 70px; background: var(--accent); color: #fff; }
-    .act-like svg { width: 30px; height: 30px; }
-    .act:hover { transform: translateY(-2px); }
-    .act-like:hover { background: var(--accent-strong); }
-    .act:active { transform: scale(.92); }
-    .act-like.pop, .sa.like.pop { animation: pop .4s var(--ease); }
+    .sa.like.pop { animation: pop .4s var(--ease); }
     @keyframes pop { 40% { transform: scale(1.14); } }
 
     /* ── 交友圈清單 ── */
@@ -440,11 +476,11 @@
     .s-actions .sa.star .ico { fill: currentColor; stroke: none; }
     .s-actions .sa.star b { position: absolute; top: -6px; right: -8px; padding: 0 6px; height: 18px; border-radius: 9px; display: grid; place-items: center; background: var(--gold); color: #fff; font-size: 13px; font-weight: 600; line-height: 1; }
 
-    /* 滑卡：左滑跳過、右滑喜歡；超級喜歡只能按星星鈕（和 App 一樣，首屏與探索共用） */
+    /* 滑卡：左滑跳過、右滑喜歡；超級喜歡只能按星星鈕（和 App 一樣，用在探索分頁） */
     .swipe { touch-action: none; user-select: none; -webkit-user-select: none; border-radius: 24px; }
     .swipe:focus-visible { outline-offset: 8px; }
     .swipe img { -webkit-user-drag: none; }
-    .swipe .is-top, .deck .pcard.is-on { cursor: grab; }
+    .swipe .is-top { cursor: grab; }
     .swipe .dragging { cursor: grabbing; }
     .swipe .dragging, .swipe .is-anim { transition: none !important; }
     /* 整張卡疊一層方向色，拖到門檻時最濃 */
@@ -661,6 +697,15 @@
     .js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
     .js [data-reveal].is-in { opacity: 1; transform: none; }
 
+    /* 首屏右側變窄（左右兩欄、還不到手機版）：日記放到交集圖下方，往左疊一點 */
+    /* 首屏右側不夠並排（左右兩欄、還不到手機版）：上排文案配交集圖，下排選圈配日記 */
+    @media (min-width: 901px) and (max-width: 1239px) {
+      .hero .grid { grid-template-rows: auto auto; }
+      .hero-stage { display: contents; }
+      .hero-venn { grid-column: 7 / 13; grid-row: 1; align-self: end; justify-self: center; width: min(400px, 100%); max-width: none; padding-top: 24px; }
+      .hero-diary { grid-column: 7 / 13; grid-row: 2; justify-self: center; width: min(300px, 100%); margin-top: 40px; }
+    }
+
     /* ── 平板 ── */
     @media (max-width: 1100px) {
       .nav a.opt { display: none; }
@@ -678,9 +723,13 @@
       .hero-copy { padding: 16px 0 0; }
       .lead { margin-top: 24px; }
       .actions { margin-top: 28px; }
-      .hero-stage { order: 2; margin-top: 40px; padding: 0; gap: 22px; }
-      .deck { --back: translateX(12px) rotate(4deg) scale(.95); width: min(330px, calc(100% - 40px)); }
+      /* 手機：交集圖 → 選圈 → 日記。外框拆掉，兩張圖各自排進首屏的單欄裡 */
+      .hero-stage { display: contents; }
+      .hero-venn, .hero-diary { justify-self: center; }
+      .hero-venn { order: 2; width: min(380px, 100%); max-width: none; margin-top: 40px; }
       .hero-picker { order: 3; padding: 0; }
+      .hero-diary { order: 4; width: min(340px, 100%); margin-top: 56px; }
+      .venn-cap { max-width: none; }
       .picker { margin-top: 28px; }
       .circle-col { margin-top: 48px; }
       .circles-head { position: static; }
@@ -724,9 +773,9 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .js [data-reveal] { opacity: 1; transform: none; transition: none; }
-      .pcard, .pcard img, .shot, .show-texts p, .plan-panel { transition: none !important; }
-      .pcard.is-on img { transform: none; }
-      .act, .act-like.pop, .sa, .sa.like.pop { transition: none; animation: none; }
+      .shot, .show-texts p, .plan-panel { transition: none !important; }
+      .venn .v-disc, .v-disc.is-new .v-ring { animation: none !important; }
+      .sa, .sa.like.pop { transition: none; animation: none; }
       .otp span.caret::after { animation: none; }
     }
   </style>
@@ -759,7 +808,7 @@
       <div class="grid">
         <div class="hero-copy">
           <h1 id="hero-title" data-reveal><span>先加入交友圈，</span><span>再開始配對</span></h1>
-          <p class="lead" data-reveal>Foci 是以交友圈為核心的交友 App。加入登山、咖啡、同行業或你住的那一區，在圈子裡滑卡，配對時會標出你們的共同圈。</p>
+          <p class="lead" data-reveal>Foci 是以交友圈為核心的交友 App。加入登山、咖啡、同行業或你住的那一區，和同圈的人聊天、配對；也可以先不看照片，<span class="nowrap">和一個人交換日記。</span></p>
           <div class="actions" data-reveal>
             <a class="btn" href="https://apps.apple.com/tw/app/id6781652664" target="_blank" rel="noopener">
               <svg viewBox="4.4 3.25 14.4 17.65" aria-hidden="true" fill="currentColor"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.75 2.2 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.66-2.14.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.31-.89-2.32-3.55zM14.18 6.13c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.93 2.69.98.08 1.98-.5 2.59-1.23z"/></svg>
@@ -777,44 +826,67 @@
           <div class="picker" data-ui data-reveal>
             <div class="picker-head">
               <p id="picker-title">選你在意的圈，可以多選</p>
-              <p class="picker-count">已選 <span id="pick-count">1</span> 個</p>
+              <p class="picker-count">已選 <span id="pick-count">3</span> 個</p>
             </div>
             <div class="chips" role="group" aria-labelledby="picker-title" id="chips">
-              <button class="chip" type="button" aria-pressed="false" data-c="登山健行"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>登山健行</button>
+              <button class="chip" type="button" aria-pressed="true" data-c="登山健行"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>登山健行</button>
               <button class="chip" type="button" aria-pressed="true" data-c="精品咖啡"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>精品咖啡</button>
-              <button class="chip" type="button" aria-pressed="false" data-c="攝影同好"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>攝影同好</button>
+              <button class="chip" type="button" aria-pressed="false" data-c="桌遊愛好"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>桌遊愛好</button>
               <button class="chip" type="button" aria-pressed="false" data-c="重訓健身"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>重訓健身</button>
+              <button class="chip" type="button" aria-pressed="false" data-c="軟體工程師"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>軟體工程師</button>
+              <button class="chip" type="button" aria-pressed="false" data-c="醫護人員"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>醫護人員</button>
+              <button class="chip" type="button" aria-pressed="true" data-c="電影同好"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>電影同好</button>
+              <button class="chip" type="button" aria-pressed="false" data-c="攝影同好"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>攝影同好</button>
               <button class="chip" type="button" aria-pressed="false" data-c="美食探店"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>美食探店</button>
               <button class="chip" type="button" aria-pressed="false" data-c="旅行揪伴"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>旅行揪伴</button>
-              <button class="chip" type="button" aria-pressed="false" data-c="品酒微醺"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>品酒微醺</button>
-              <button class="chip" type="button" aria-pressed="false" data-c="電影同好"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>電影同好</button>
               <button class="chip" type="button" aria-pressed="false" data-c="獨立音樂"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>獨立音樂</button>
               <button class="chip" type="button" aria-pressed="false" data-c="閱讀書友"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>閱讀書友</button>
-              <button class="chip" type="button" aria-pressed="false" data-c="瑜伽冥想"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>瑜伽冥想</button>
-              <button class="chip" type="button" aria-pressed="false" data-c="創作者"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>創作者</button>
             </div>
-            <p class="picker-result" id="pick-result">和你同圈 7 位：<b>芷晴、冠宇、思妤、偉翔、語婷、以萱</b> 等</p>
-            <p class="picker-note" id="pick-note" aria-live="polite"></p>
           </div>
         </div>
 
-        <div class="hero-stage" data-reveal>
-          <div class="deck swipe" id="deck" data-ui tabindex="0" aria-label="同圈的人：往左滑跳過、往右滑喜歡，也可以用左右方向鍵">
-            <article class="pcard is-on" data-id="zhiqing">
-              <img src="assets/people/zhiqing.jpg" width="720" height="987" alt="芷晴的檔案照片（示意）" />
-              <div class="pcard-info">
-                <p class="pcard-name">芷晴<span>21</span></p>
-                <p class="pcard-meta">2.2 km ・ 台北 ・ 大學生</p>
-                <p class="pcard-bio">大三，課表排好才有力氣到處吃。想找一起跑咖啡廳、看首輪電影的人。</p>
-                <p class="pcard-tags"><span class="shared">共同圈 ・ 精品咖啡</span><span>美食探店</span><span>電影同好</span></p>
+        <div class="hero-stage">
+          <!-- 交集圖：選的圈疊在一起，你在中間（最近選的 3 個，其他收成 +N）；沒有 JS 時就是預設選的這 3 個 -->
+          <figure class="hero-venn" data-reveal>
+            <div class="venn" id="venn" role="img" aria-label="電影同好、登山健行、精品咖啡疊在一起，你在交集裡" data-ui>
+              <span class="v-disc" style="left:19.274%;top:7.194%;width:37.989%"><span class="v-ring"><img src="assets/circles/film.jpg" width="520" height="520" alt="" /></span></span>
+              <span class="v-disc" style="left:42.737%;top:7.194%;width:37.989%"><span class="v-ring"><img src="assets/circles/hiking.jpg" width="520" height="520" alt="" /></span></span>
+              <span class="v-disc" style="left:30.989%;top:33.094%;width:37.989%"><span class="v-ring"><img src="assets/circles/coffee.jpg" width="520" height="520" alt="" /></span></span>
+              <span class="v-you" style="left:41.341%;top:29.137%;width:17.318%" aria-hidden="true">你</span>
+              <span class="v-label" style="left:0%;top:14.388%" aria-hidden="true">電影同好<small>院線、影展</small></span>
+              <span class="v-label" style="right:0%;top:14.388%" aria-hidden="true">登山健行<small>郊山到百岳</small></span>
+              <span class="v-label center" style="left:50%;top:83.453%" aria-hidden="true">精品咖啡<small>手沖、跑店</small></span>
+            </div>
+            <figcaption class="venn-cap">
+              <p class="venn-title" id="venn-title" aria-live="polite">你在 3 個圈子的交集裡</p>
+              <p class="picker-result" id="pick-result"><span class="faces" aria-hidden="true"><img src="assets/people/zhiqing.jpg" width="720" height="987" alt="" /><img src="assets/people/guanyu.jpg" width="720" height="987" alt="" /><img src="assets/people/weixiang.jpg" width="720" height="987" alt="" /><img src="assets/people/yuting.jpg" width="720" height="987" alt="" /><img src="assets/people/yixuan.jpg" width="720" height="987" alt="" /></span><span>和你同圈 12 位：</span><span class="nowrap"><b>芷晴、冠宇、偉翔、語婷、以萱、昱彤</b> 等</span></p>
+            </figcaption>
+          </figure>
+
+          <!-- 交換日記：第 3 次交換的兩封信（照 App 的日記畫面；配對前只有遮蔽名字和模糊照片） -->
+          <figure class="hero-diary" data-reveal>
+            <div class="diary ui-card" data-ui>
+              <div class="d-head">
+                <span class="d-av"><img src="assets/people/zirui.jpg" width="720" height="987" alt="" /></span>
+                <div><b>子*</b><span>交換日記・交換 3／5 次</span></div>
               </div>
-            </article>
-          </div>
-          <div class="deck-actions" data-ui>
-            <button class="act act-pass" type="button" id="act-pass" aria-label="跳過，看下一位"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
-            <button class="act act-like" type="button" id="act-like" aria-label="喜歡，看下一位"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.6-4.6-7.6-10.4A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 7.6 2.7c0 5.8-7.6 10.4-7.6 10.4z" fill="currentColor"/></svg></button>
-          </div>
-          <p class="sr-only" id="deck-status" aria-live="polite"></p>
+              <div class="d-round">
+                <p class="d-round-head"><b>第 3 次交換</b><span>12 月 17 日（四）</span></p>
+                <div class="letter">
+                  <p class="l-head"><b>第 3 封</b><span>12 月 16 日（三）</span></p>
+                  <p class="l-tags">下雨・開心</p>
+                  <div class="l-body"><p>我最近開始學手沖，第一杯酸到皺眉，第二杯好多了。下雨天在家練習剛好。</p><p class="l-sign">— 子*</p></div>
+                </div>
+                <p class="d-swap" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 20V4M8 4L4.5 7.5M8 4l3.5 3.5M16 4v16M16 20l-3.5-3.5M16 20l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+                <div class="letter">
+                  <p class="l-head"><b>第 3 封</b><span>12 月 17 日（四）</span></p>
+                  <p class="l-tags">好冷・開心</p>
+                  <div class="l-body"><p>哈哈手沖要多練！你的第三杯成功了沒？我這週要去爬七星山，回來跟你說風景。</p><p class="l-sign">— 你</p></div>
+                </div>
+              </div>
+            </div>
+            <figcaption class="diary-cap"><b>不看照片，先交換日記</b><span>兩人各寫一封，都寫好才交換；交換 5 次，彼此都想認識才配對。</span></figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -1291,8 +1363,8 @@
           <h2 id="cta-title" data-reveal><span>先挑你在意的圈，</span><span>其他交給緣分</span></h2>
           <div class="cta-slots" id="cta-slots" data-reveal aria-label="你挑的交友圈">
             <span class="slot is-filled">精品咖啡</span>
-            <a class="slot" href="#picker">再挑一個</a>
-            <a class="slot" href="#picker">再挑一個</a>
+            <span class="slot is-filled">登山健行</span>
+            <span class="slot is-filled">電影同好</span>
           </div>
           <div class="cta-act" data-reveal>
             <a class="btn" href="https://apps.apple.com/tw/app/id6781652664" target="_blank" rel="noopener">在 App Store 下載</a>
@@ -1364,60 +1436,67 @@
         document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
       }
 
-      /* ── 首屏：選圈 → 找出同圈的人 ── */
+      /* ── 首屏：選圈 → 交集圖、同圈的人 ── */
       var MIN_SLOTS = 3; // 結尾那段至少顯示幾個位置（不足的用「再挑一個」補）
       var NAMES_SHOWN = 6; // 「和你同圈 N 位」最多列出幾個名字
-      // 滑卡的手感照 App（apps/mobile/src/components/swipe-deck.tsx）：門檻、印章浮現、色調、按鈕兩段式飛出
-      var SWIPE_X = 115; // 左右拖超過這個距離（px）放手才算滑走
-      var SWIPE_UP = 120; // 星星鈕飛出時，超級喜歡印章以這個高度為「到門檻」
-      var STAMP_START = 0.3; // 拖到門檻 30% 印章開始浮現
-      var STAMP_MIN_SCALE = 0.7;
-      var STAMP_OVER_SCALE = 1.1; // 拖到門檻 1.5 倍時的縮放（表示放手就成立）
-      var TINT_MAX = 0.22; // 方向色在門檻處的濃度
-      var THROW_MS = 280; // 手指拋出
-      var NUDGE = 1.3, NUDGE_MS = 220, HOLD_MS = 80, BUTTON_OUT_MS = 300; // 按鈕：先推到門檻外、停一下、再飛出
-      var SPRING = { damping: 20, stiffness: 200, mass: 0.6 }; // 沒成立時回彈
-      var STAMP_TEXT = { like: '喜歡', nope: '跳過', super: '超級喜歡' };
-      var STAMP_ROT = { like: 'rotate(-12deg)', nope: 'rotate(12deg)', super: 'translate(-50%, -50%) rotate(-4deg)' };
-      var STAMP_ICON = {
-        like: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.6-4.6-7.6-10.4A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 7.6 2.7c0 5.8-7.6 10.4-7.6 10.4z" fill="currentColor"/></svg>',
-        nope: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>',
-        super: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" fill="currentColor"/></svg>'
+      var FACES_SHOWN = 5; // 名字前面疊幾張頭像
+      // 交集圖照 App 的 vennLayout（apps/mobile/src/lib/circle-hero.ts）：以 358 寬設計、等比例縮放，最多畫 3 個圈，其他收成 +N。
+      // 官網的圈名標籤多一行短說明；高度一律用最高的 278（3 個圈），圈數少的往下置中，選圈時下面的按鈕才不會跳動
+      var VENN_W = 358;
+      var VENN_H = 278;
+      var VENN_MAX = 3;
+      var AVATAR = 62;
+      var MORE = { cx: 279, cy: 154, size: 72 }; // 「+N」疊在右邊那個圈的右下方
+      var VENN = [
+        { h: 200, discs: [], labels: [], you: { cx: 179, cy: 100 }, empty: { cx: 179, cy: 100, size: 160 } },
+        { h: 230, discs: [{ cx: 179, cy: 104, size: 176 }], labels: [{ align: 'center', x: 179, y: 186 }], you: { cx: 179, cy: 152 } },
+        { h: 220, discs: [{ cx: 139, cy: 100, size: 158 }, { cx: 219, cy: 100, size: 158 }], labels: [{ align: 'left', x: 4, y: 168 }, { align: 'right', x: 4, y: 168 }], you: { cx: 179, cy: 100 } },
+        { h: 278, discs: [{ cx: 137, cy: 88, size: 136 }, { cx: 221, cy: 88, size: 136 }, { cx: 179, cy: 160, size: 136 }], labels: [{ align: 'left', x: 0, y: 40 }, { align: 'right', x: 0, y: 40 }, { align: 'center', x: 179, y: 232 }], you: { cx: 179, cy: 112 } }
+      ];
+      // 首屏能選的圈：封面（App 的圈子封面裁成正方形，放在 assets/circles）與短說明（後台設定的 tagline）
+      var CIRCLES = {
+        登山健行: { cover: 'hiking', tagline: '郊山到百岳' },
+        精品咖啡: { cover: 'coffee', tagline: '手沖、跑店' },
+        桌遊愛好: { cover: 'boardgame', tagline: '揪團開桌' },
+        重訓健身: { cover: 'gym', tagline: '課表交流' },
+        軟體工程師: { cover: 'engineer', tagline: '上班寫程式的人' },
+        醫護人員: { cover: 'medical', tagline: '懂你的班表' },
+        電影同好: { cover: 'film', tagline: '院線、影展' },
+        攝影同好: { cover: 'photo', tagline: '底片、街拍' },
+        美食探店: { cover: 'food', tagline: '揪飯局' },
+        旅行揪伴: { cover: 'travel', tagline: '揪伴同遊' },
+        獨立音樂: { cover: 'indie', tagline: 'Live House' },
+        閱讀書友: { cover: 'reading', tagline: '選書、讀書會' }
       };
       var PEOPLE = [
-        { id: 'zhiqing', name: '芷晴', age: 21, km: '2.2', job: '大學生', bio: '大三，課表排好才有力氣到處吃。想找一起跑咖啡廳、看首輪電影的人。', circles: ['美食探店', '精品咖啡', '電影同好', '旅行揪伴'] },
-        { id: 'yuchen', name: '昱彤', age: 24, km: '4.2', job: '研究生', bio: '研究所在讀，實驗室和健身房兩邊跑。想找放假能一起爬山、練腿的人。', circles: ['重訓健身', '登山健行', '旅行揪伴', '美食探店'] },
+        { id: 'zhiqing', name: '芷晴', age: 21, km: '2.2', job: '大學生', bio: '大三，課表排好才有力氣到處吃。想找一起跑咖啡廳、看首輪電影的人。', circles: ['美食探店', '精品咖啡', '電影同好', '旅行揪伴', '桌遊愛好'] },
+        { id: 'yuchen', name: '昱彤', age: 24, km: '4.2', job: '研究生', bio: '研究所在讀，實驗室和健身房兩邊跑。想找放假能一起爬山、練腿的人。', circles: ['重訓健身', '登山健行', '旅行揪伴', '美食探店', '桌遊愛好'] },
         { id: 'youxin', name: '宥心', age: 22, km: '1.6', job: '攝影助理', bio: '用底片拍夜市和街角的小事。相機只帶一台，故事比照片多。', circles: ['攝影同好', '美食探店', '旅行揪伴', '獨立音樂'] },
-        { id: 'guanyu', name: '冠宇', age: 23, km: '3.5', job: '平面設計師', bio: '剛畢業的設計師，週末泡唱片行。耳機裡永遠有一張還沒聽過的專輯。', circles: ['創作者', '獨立音樂', '電影同好', '精品咖啡'] },
+        { id: 'guanyu', name: '冠宇', age: 23, km: '3.5', job: '平面設計師', bio: '剛畢業的設計師，週末泡唱片行。耳機裡永遠有一張還沒聽過的專輯。', circles: ['創作者', '獨立音樂', '電影同好', '精品咖啡', '桌遊愛好'] },
         { id: 'siyu', name: '思妤', age: 29, km: '2.3', job: '品牌企劃', bio: '咖啡廳是我的第二個家。會手沖也會拉花，最近在練習烘豆。', circles: ['精品咖啡', '閱讀書友', '攝影同好', '旅行揪伴', '美食探店'] },
         { id: 'mia', name: 'Mia', age: 30, km: '1.8', job: '健身教練', bio: '健身教練，相信流汗是最好的保養。喜歡重訓、拳擊和戶外慢跑。', circles: ['重訓健身', '瑜伽冥想', '美食探店', '旅行揪伴'] },
         { id: 'zirui', name: '子瑜', age: 31, km: '6.5', job: '攝影師', bio: '街拍攝影師，用底片記錄城市的光。喜歡老城區、霓虹燈和雨後的反光。', circles: ['攝影同好'] },
         { id: 'caijie', name: '采潔', age: 28, km: '3.2', job: '美食編輯', bio: '美食編輯，吃遍台北是我的工作也是興趣。最懂巷弄裡的隱藏名單。', circles: ['美食探店', '品酒微醺', '旅行揪伴'] },
         { id: 'ryan', name: 'Ivy', age: 30, km: '5.4', job: '遠端工作者', bio: '半個遊牧民族，去過 30 幾個國家。最愛海島和潛水，也愛爬山。', circles: ['旅行揪伴', '登山健行', '攝影同好', '美食探店'] },
-        { id: 'weixiang', name: '偉翔', age: 32, km: '2.7', job: '軟體工程師', bio: '假日一定往山上跑的工程師。爬過 27 座百岳，背包裡永遠塞著一台相機。', circles: ['登山健行', '攝影同好', '旅行揪伴', '精品咖啡'] },
+        { id: 'weixiang', name: '偉翔', age: 32, km: '2.7', job: '軟體工程師', bio: '假日一定往山上跑的工程師。爬過 27 座百岳，背包裡永遠塞著一台相機。', circles: ['登山健行', '攝影同好', '旅行揪伴', '精品咖啡', '軟體工程師'] },
         { id: 'yuting', name: '語婷', age: 27, km: '4.6', job: '出版編輯', bio: '週末的固定行程是逛獨立書店。想找一個可以安靜待著，也能聊到天亮的人。', circles: ['閱讀書友', '精品咖啡', '電影同好', '創作者'] },
-        { id: 'chenghan', name: '承翰', age: 31, km: '3.8', job: '音樂製作人', bio: '白天做配樂，晚上泡在 Live House。吉他彈得普通，但很會挑歌。', circles: ['獨立音樂', '創作者', '品酒微醺', '電影同好'] },
+        { id: 'chenghan', name: '承翰', age: 31, km: '3.8', job: '音樂製作人', bio: '白天做配樂，晚上泡在 Live House。吉他彈得普通，但很會挑歌。', circles: ['獨立音樂', '創作者', '品酒微醺', '電影同好', '桌遊愛好'] },
         { id: 'yixuan', name: '以萱', age: 30, km: '2.9', job: '瑜伽老師', bio: '早起練瑜伽，假日爬山。喜歡慢慢來的步調，也喜歡認真聊天的人。', circles: ['瑜伽冥想', '登山健行', '閱讀書友', '精品咖啡'] },
         { id: 'junjie', name: '佳蓉', age: 32, km: '5.1', job: '餐酒館老闆', bio: '開了一間小酒館，最懂搭餐的酒。休息日愛看老電影，也愛到處找好吃的。', circles: ['品酒微醺', '美食探店', '電影同好', '旅行揪伴'] },
         { id: 'xinyi', name: '欣怡', age: 28, km: '1.9', job: '插畫家', bio: '自由接案的插畫家，工作室堆滿畫布和顏料。喜歡用畫記錄身邊的人。', circles: ['創作者', '攝影同好', '獨立音樂', '精品咖啡'] },
-        { id: 'boyu', name: '柏宇', age: 28, km: '4.4', job: '物理治療師', bio: '一週練四天，假日愛去爬山。想找能一起訓練、也能一起吃大餐的夥伴。', circles: ['重訓健身', '登山健行', '美食探店', '旅行揪伴'] }
+        { id: 'boyu', name: '柏宇', age: 28, km: '4.4', job: '物理治療師', bio: '一週練四天，假日愛去爬山。想找能一起訓練、也能一起吃大餐的夥伴。', circles: ['重訓健身', '登山健行', '美食探店', '旅行揪伴', '醫護人員'] }
       ];
-      var picked = ['精品咖啡'];
+      // 選的順序；交集圖畫最近選的 3 個（和 App 一樣照加入時間）。預設這 3 個和 HTML 裡沒有 JS 時的交集圖、結尾的圈一致
+      var picked = ['精品咖啡', '登山健行', '電影同好'];
       var matches = [];
-      var current = 0;
-      var timer = null;
-      var paused = false;
 
-      var deck = document.getElementById('deck');
       var chips = document.querySelectorAll('#chips .chip');
       var countEl = document.getElementById('pick-count');
       var resultEl = document.getElementById('pick-result');
       var slotsEl = document.getElementById('cta-slots');
-      var noteEl = document.getElementById('pick-note');
-      var statusEl = document.getElementById('deck-status');
-      var stage = document.querySelector('.hero-stage');
-      var passBtn = document.getElementById('act-pass');
-      var likeBtn = document.getElementById('act-like');
+      var vennEl = document.getElementById('venn');
+      var vennTitle = document.getElementById('venn-title');
+      var discEls = {}; // 圈名 → 圓片：還在圖上的圈重用，只有新選的播進場動畫
 
       function el(tag, cls, text) {
         var n = document.createElement(tag);
@@ -1426,74 +1505,111 @@
         return n;
       }
 
-      // 建立六張卡（第一張沿用 HTML 裡的靜態卡，沒有 JS 時也看得到）
-      deck.innerHTML = '';
-      var cards = {};
-      PEOPLE.forEach(function (p) {
-        var card = el('article', 'pcard');
-        card.setAttribute('aria-hidden', 'true');
-        var img = el('img');
-        img.src = 'assets/people/' + p.id + '.jpg';
-        img.width = 720; img.height = 987;
-        img.alt = p.name + '的檔案照片（示意）';
-        var info = el('div', 'pcard-info');
-        var name = el('p', 'pcard-name', p.name);
-        name.appendChild(el('span', null, String(p.age)));
-        info.appendChild(name);
-        info.appendChild(el('p', 'pcard-meta', p.km + ' km ・ 台北 ・ ' + p.job));
-        info.appendChild(el('p', 'pcard-bio', p.bio));
-        var tags = el('p', 'pcard-tags');
-        info.appendChild(tags);
-        card.appendChild(img);
-        card.appendChild(info);
-        addStamps(card);
-        deck.appendChild(card);
-        cards[p.id] = { card: card, tags: tags };
-      });
-      var empty = el('div', 'pcard pcard-empty');
-      empty.appendChild(el('p', null, '選一個圈，看看誰也在裡面'));
-      deck.appendChild(empty);
-
       function overlap(p) {
         return p.circles.filter(function (c) { return picked.indexOf(c) !== -1; });
       }
 
-      function renderTags(p) {
-        var t = cards[p.id].tags;
-        t.innerHTML = '';
-        var shared = overlap(p);
-        if (shared.length) t.appendChild(el('span', 'shared', '共同圈 ・ ' + shared.slice(0, 2).join('、')));
-        p.circles.filter(function (c) { return shared.indexOf(c) === -1; }).slice(0, shared.length > 1 ? 1 : 2)
-          .forEach(function (c) { t.appendChild(el('span', null, c)); });
+      function pct(v, total) { return (v / total * 100).toFixed(3) + '%'; }
+
+      // 圓形（圓片、你、+N、空圈）放到 spot：left／top／width 都換算成交集圖的百分比
+      function placeRound(node, spot, dy) {
+        node.style.left = pct(spot.cx - spot.size / 2, VENN_W);
+        node.style.top = pct(spot.cy + dy - spot.size / 2, VENN_H);
+        node.style.width = pct(spot.size, VENN_W);
+        return node;
       }
 
-      // 目前這張在最上面，下一位疊在後面，剛滑走的往左飛出
-      function show(i) {
-        current = i;
-        var on = matches.length ? matches[i] : null;
-        var next = matches.length > 1 ? matches[(i + 1) % matches.length] : null;
-        Object.keys(cards).forEach(function (id) {
-          var c = cards[id].card;
-          var wasOn = c.classList.contains('is-on');
-          c.classList.remove('is-on', 'is-next', 'is-out');
-          if (on && id === on.id) c.classList.add('is-on');
-          else if (next && id === next.id) c.classList.add('is-next');
-          else if (wasOn) c.classList.add('is-out');
-          c.setAttribute('aria-hidden', on && id === on.id ? 'false' : 'true');
+      function makeDisc(name, i) {
+        var disc = el('span', 'v-disc is-new');
+        var ring = el('span', 'v-ring');
+        ring.style.animationDelay = i * 90 + 'ms';
+        var img = el('img');
+        img.src = 'assets/circles/' + CIRCLES[name].cover + '.jpg';
+        img.width = 520; img.height = 520;
+        img.alt = '';
+        img.decoding = 'async';
+        ring.appendChild(img);
+        disc.appendChild(ring);
+        return disc;
+      }
+
+      function makeLabel(name, spec, dy) {
+        var label = el('span', spec.align === 'center' ? 'v-label center' : 'v-label', name);
+        label.setAttribute('aria-hidden', 'true');
+        label.appendChild(el('small', null, CIRCLES[name].tagline));
+        if (spec.align === 'right') label.style.right = pct(spec.x, VENN_W);
+        else label.style.left = pct(spec.x, VENN_W);
+        label.style.top = pct(spec.y + dy, VENN_H);
+        return label;
+      }
+
+      // 交集圖下面的大字（App 的 heroTitle）
+      function vennTitleText() {
+        if (!picked.length) return '還沒選交友圈';
+        if (picked.length === 1) return '你在「' + picked[0] + '」裡';
+        return '你在 ' + picked.length + ' 個圈子的交集裡';
+      }
+
+      function vennLabelText(shown, hidden) {
+        if (!shown.length) return '還沒選交友圈';
+        var more = hidden ? '，還有另外 ' + hidden + ' 個圈' : '';
+        if (shown.length === 1) return shown[0] + '這個圈，你在圈子裡';
+        return shown.join('、') + more + '疊在一起，你在交集裡';
+      }
+
+      function renderVenn() {
+        var shown = picked.slice(-VENN_MAX).reverse();
+        var hidden = picked.length - shown.length;
+        var layout = VENN[shown.length];
+        var dy = (VENN_H - layout.h) / 2;
+        var kept = {};
+        var discs = shown.map(function (name, i) {
+          var disc = discEls[name] ? discEls[name] : makeDisc(name, i);
+          if (discEls[name]) disc.classList.remove('is-new');
+          kept[name] = disc;
+          return placeRound(disc, layout.discs[i], dy);
         });
-        empty.classList.toggle('is-on', !on);
-        if (!on) { statusEl.textContent = '還沒選交友圈'; return; }
-        statusEl.textContent = '現在顯示' + on.name + '，共同圈：' + overlap(on).join('、');
+        discEls = kept;
+        vennEl.textContent = '';
+        if (layout.empty) vennEl.appendChild(placeRound(el('span', 'v-empty'), layout.empty, dy));
+        discs.forEach(function (disc) { vennEl.appendChild(disc); });
+        if (shown.length === VENN_MAX && hidden > 0) {
+          var more = placeRound(el('span', 'v-more'), MORE, dy);
+          more.appendChild(el('b', null, '+' + hidden));
+          vennEl.appendChild(more);
+        }
+        var you = placeRound(el('span', 'v-you', '你'), { cx: layout.you.cx, cy: layout.you.cy, size: AVATAR }, dy);
+        you.setAttribute('aria-hidden', 'true');
+        vennEl.appendChild(you);
+        shown.forEach(function (name, i) { vennEl.appendChild(makeLabel(name, layout.labels[i], dy)); });
+        vennEl.setAttribute('aria-label', vennLabelText(shown, hidden));
+        vennTitle.textContent = vennTitleText();
+      }
+
+      function renderFaces() {
+        var faces = el('span', 'faces');
+        faces.setAttribute('aria-hidden', 'true');
+        matches.slice(0, FACES_SHOWN).forEach(function (p) {
+          var img = el('img');
+          img.src = 'assets/people/' + p.id + '.jpg';
+          img.width = 720; img.height = 987;
+          img.alt = '';
+          faces.appendChild(img);
+        });
+        return faces;
       }
 
       function renderResult() {
         resultEl.textContent = '';
-        if (!picked.length) { resultEl.textContent = '先選一個圈。'; return; }
-        resultEl.appendChild(document.createTextNode('和你同圈 ' + matches.length + ' 位：'));
-        // 人多時只列前 NAMES_SHOWN 位，避免這行拉得太長
-        var names = matches.slice(0, NAMES_SHOWN).map(function (p) { return p.name; }).join('、');
-        resultEl.appendChild(el('b', null, names));
-        if (matches.length > NAMES_SHOWN) resultEl.appendChild(document.createTextNode(' 等'));
+        if (!picked.length) { resultEl.appendChild(el('span', null, '先選一個圈。')); return; }
+        if (matches.length) resultEl.appendChild(renderFaces());
+        resultEl.appendChild(el('span', null, '和你同圈 ' + matches.length + ' 位' + (matches.length ? '：' : '')));
+        if (!matches.length) return;
+        // 人多時只列前 NAMES_SHOWN 位，避免這行拉得太長；名字整串一起換行，不會把一個名字拆成兩行
+        var names = el('span', 'nowrap');
+        names.appendChild(el('b', null, matches.slice(0, NAMES_SHOWN).map(function (p) { return p.name; }).join('、')));
+        if (matches.length > NAMES_SHOWN) names.appendChild(document.createTextNode(' 等'));
+        resultEl.appendChild(names);
       }
 
       // 結尾那段的圈：帶入首屏挑的圈（全部），不足 MIN_SLOTS 個的空位可以點回去挑
@@ -1513,15 +1629,48 @@
       function update() {
         matches = PEOPLE.filter(function (p) { return overlap(p).length > 0; })
           .sort(function (a, b) { return overlap(b).length - overlap(a).length; });
-        PEOPLE.forEach(renderTags);
         countEl.textContent = picked.length;
+        renderVenn();
         renderResult();
         renderSlots();
-        show(0);
-        restart();
       }
 
-      /* ── 滑卡：拖曳卡片，往左跳過、往右喜歡；超級喜歡只能按星星鈕（首屏與探索共用） ── */
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var c = chip.getAttribute('data-c');
+          var isOn = picked.indexOf(c) !== -1;
+          picked = isOn ? picked.filter(function (x) { return x !== c; }) : picked.concat([c]);
+          chip.setAttribute('aria-pressed', isOn ? 'false' : 'true');
+          update();
+        });
+      });
+      update();
+
+      // 交集圖在畫面上才慢慢飄，捲走就停；減少動態效果的人不飄
+      if (!reduce && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) { vennEl.classList.toggle('is-moving', en.isIntersecting); });
+        }).observe(vennEl);
+      }
+
+      /* ── 滑卡（探索分頁）：拖曳卡片，往左跳過、往右喜歡；超級喜歡只能按星星鈕 ── */
+      // 滑卡的手感照 App（apps/mobile/src/components/swipe-deck.tsx）：門檻、印章浮現、色調、按鈕兩段式飛出
+      var SWIPE_X = 115; // 左右拖超過這個距離（px）放手才算滑走
+      var SWIPE_UP = 120; // 星星鈕飛出時，超級喜歡印章以這個高度為「到門檻」
+      var STAMP_START = 0.3; // 拖到門檻 30% 印章開始浮現
+      var STAMP_MIN_SCALE = 0.7;
+      var STAMP_OVER_SCALE = 1.1; // 拖到門檻 1.5 倍時的縮放（表示放手就成立）
+      var TINT_MAX = 0.22; // 方向色在門檻處的濃度
+      var THROW_MS = 280; // 手指拋出
+      var NUDGE = 1.3, NUDGE_MS = 220, HOLD_MS = 80, BUTTON_OUT_MS = 300; // 按鈕：先推到門檻外、停一下、再飛出
+      var SPRING = { damping: 20, stiffness: 200, mass: 0.6 }; // 沒成立時回彈
+      var STAMP_TEXT = { like: '喜歡', nope: '跳過', super: '超級喜歡' };
+      var STAMP_ROT = { like: 'rotate(-12deg)', nope: 'rotate(12deg)', super: 'translate(-50%, -50%) rotate(-4deg)' };
+      var STAMP_ICON = {
+        like: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.6-4.6-7.6-10.4A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 7.6 2.7c0 5.8-7.6 10.4-7.6 10.4z" fill="currentColor"/></svg>',
+        nope: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>',
+        super: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" fill="currentColor"/></svg>'
+      };
       function addStamps(card) {
         Object.keys(STAMP_TEXT).forEach(function (k) {
           var t = el('span', 'tint ' + k);
@@ -1695,67 +1844,6 @@
         btn.classList.add('pop');
       }
 
-      // 首屏：滑走後換同圈的下一位
-      function heroTop() {
-        return deck.querySelector('.pcard.is-on:not(.pcard-empty):not([data-flying])');
-      }
-      function heroSwipe(dir, card, thrown) {
-        if (matches.length < 2) {
-          snapBack(card);
-          noteEl.textContent = '這幾個圈裡只有 1 位，多選一個圈看看。';
-          return;
-        }
-        if (dir === 'right') popLike(likeBtn);
-        fly(card, dir, function () {
-          show((current + 1) % matches.length);
-          card.style.transition = '';
-          resetCard(card);
-          delete card.dataset.flying;
-          restart();
-        }, thrown);
-      }
-      makeSwipe(deck, heroTop, heroSwipe, function () { paused = true; }, function (e) { if (e.pointerType !== 'mouse') paused = false; });
-
-      // 沒有卡片可滑時（還沒選圈）按鈕只顯示提示
-      function advance(dir) {
-        var card = heroTop();
-        if (card) { heroSwipe(dir, card); return; }
-        noteEl.textContent = matches.length ? '' : '先選一個圈，看看誰也在裡面。';
-      }
-      passBtn.addEventListener('click', function () { advance('left'); });
-      likeBtn.addEventListener('click', function () { advance('right'); });
-
-      function restart() {
-        if (timer) clearInterval(timer);
-        timer = null;
-        if (reduce || matches.length < 2) return;
-        timer = setInterval(function () {
-          if (paused || document.hidden) return;
-          show((current + 1) % matches.length);
-        }, 5600);
-      }
-
-      chips.forEach(function (chip) {
-        chip.addEventListener('click', function () {
-          var c = chip.getAttribute('data-c');
-          var at = picked.indexOf(c);
-          if (at !== -1) {
-            picked.splice(at, 1);
-            chip.setAttribute('aria-pressed', 'false');
-            noteEl.textContent = '';
-          } else {
-            picked.push(c);
-            chip.setAttribute('aria-pressed', 'true');
-            noteEl.textContent = '';
-          }
-          update();
-        });
-      });
-      stage.addEventListener('mouseenter', function () { paused = true; });
-      stage.addEventListener('mouseleave', function () { paused = false; });
-      stage.addEventListener('focusin', function () { paused = true; });
-      stage.addEventListener('focusout', function () { paused = false; });
-      update();
 
       /* ── 探索分頁：可以一直滑下去的卡片堆 ── */
       var EX = [
