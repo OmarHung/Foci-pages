@@ -110,6 +110,11 @@ function formatDate(date) {
   return `${year} 年 ${month} 月 ${day} 日`;
 }
 
+/** 標題文字：跳脫後在中文標點後面加 <wbr>，標題設了 word-break: keep-all，只會在這些地方換行 */
+function titleHtml(title) {
+  return escapeHtml(title).replace(/([？，：、！；])/g, '$1<wbr>');
+}
+
 function coverImg(article, extra) {
   return `<img src="${article.cover}" width="${article.coverWidth}" height="${article.coverHeight}" alt="" ${extra} />`;
 }
@@ -122,7 +127,7 @@ function featureHtml(article) {
     `        <a class="feature-link" href="/blog/${article.slug}/">`,
     `          <div class="feature-cover" data-reveal>${coverImg(article, 'fetchpriority="high"')}</div>`,
     '          <div class="feature-text" data-reveal>',
-    `            <h2 id="feature-title">${escapeHtml(article.title)}</h2>`,
+    `            <h2 id="feature-title">${titleHtml(article.title)}</h2>`,
     `            <p>${escapeHtml(article.description)}</p>`,
     `            <p class="feature-meta"><time datetime="${article.published}">${formatDate(article.published)}</time><span class="more text-link">閱讀全文</span></p>`,
     '          </div>',
@@ -139,7 +144,7 @@ function archiveHtml(articles) {
     `            <a href="/blog/${a.slug}/">`,
     `              <div class="thumb">${coverImg(a, 'loading="lazy"')}</div>`,
     '              <div>',
-    `                <h3>${escapeHtml(a.title)}</h3>`,
+    `                <h3>${titleHtml(a.title)}</h3>`,
     `                <time datetime="${a.published}">${formatDate(a.published)}</time>`,
     '              </div>',
     '            </a>',
