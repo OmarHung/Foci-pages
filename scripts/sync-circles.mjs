@@ -1,12 +1,14 @@
-// 建置時把正式 API 的交友圈清單寫進 index.html（介於 circles:start / circles:end 之間）。
+// 把正式 API 的交友圈清單寫進首頁與廣告到達頁（介於 circles:start / circles:end 之間）。
 // 用法：node scripts/sync-circles.mjs
-// 抓取失敗（網路、非 200、格式不對）時只印警告、保留 index.html 原本的內容，不讓部署失敗。
+// 抓取失敗（網路、非 200、格式不對）時只印警告、保留頁面原本的內容，不讓部署失敗。
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const API_URL = process.env.CIRCLES_API_URL ?? 'https://api.foci-app.com/circles';
-const PAGE_PATH = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'index.html');
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+/** 有交友圈清單的頁面：首頁、廣告到達頁 */
+const PAGES = ['index.html', 'start/index.html'];
 const START = '<!-- circles:start -->';
 const END = '<!-- circles:end -->';
 /** 每組先顯示幾個，其餘收進「看另外 N 個」 */
@@ -118,26 +120,30 @@ function replaceCountInHeroLink(html, count) {
   return html.replace(/看全部 \d+ 個圈/, `看全部 ${count} 個圈`);
 }
 
+async function writePage(page, circles) {
+  const pagePath = path.join(ROOT, page);
+  const html = await readFile(pagePath, 'utf8');
+  const startIdx = html.indexOf(START);
+  const endIdx = html.indexOf(END);
+  if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) {
+    throw new Error(`${page} 找不到 ${START} / ${END} 標記`);
+  }
+  const before = html.slice(0, startIdx + START.length);
+  const after = html.slice(endIdx);
+  const next = replaceCountInHeroLink(`${before}\n        ${renderSection(circles)}      ${after}`, circles.length);
+  await writeFile(pagePath, next);
+  console.log(`[sync-circles] ${page}：已寫入 ${circles.length} 個交友圈`);
+}
+
 async function main() {
   let circles;
   try {
     circles = await fetchCircles();
   } catch (err) {
-    console.warn(`[sync-circles] 無法取得交友圈，保留 index.html 原本的內容：${err.message}`);
+    console.warn(`[sync-circles] 無法取得交友圈，保留頁面原本的內容：${err.message}`);
     return;
   }
-
-  const html = await readFile(PAGE_PATH, 'utf8');
-  const startIdx = html.indexOf(START);
-  const endIdx = html.indexOf(END);
-  if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) {
-    throw new Error(`index.html 找不到 ${START} / ${END} 標記`);
-  }
-  const before = html.slice(0, startIdx + START.length);
-  const after = html.slice(endIdx);
-  const next = replaceCountInHeroLink(`${before}\n        ${renderSection(circles)}      ${after}`, circles.length);
-  await writeFile(PAGE_PATH, next);
-  console.log(`[sync-circles] 已寫入 ${circles.length} 個交友圈`);
+  for (const page of PAGES) await writePage(page, circles);
 }
 
 main().catch((err) => {
