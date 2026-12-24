@@ -197,6 +197,16 @@ img { display: block; max-width: 100%; height: auto; }
 .note p:first-child { margin-top: 0; }
 .note .note-title { font-weight: 700; color: var(--ink); }
 
+/* 對話示範：.chat 是一段對話（自己的在右、對方的在左），兩段放進 .chats 並排比較（手機上下排） */
+.chat { margin: 20px 0 0; padding: 16px 18px 18px; border-radius: 18px; background: var(--surface); display: flex; flex-direction: column; gap: 8px; }
+.chat figcaption { font-size: 14px; font-weight: 600; color: var(--muted); }
+.chat.is-good figcaption { color: var(--accent-strong); }
+.article .chat p { margin: 0; max-width: 88%; padding: 8px 14px; border-radius: 16px; font-size: 16px; line-height: 1.5; color: var(--ink); background: #fff; }
+.article .chat .me { align-self: flex-end; background: var(--accent-soft); border-bottom-right-radius: 4px; }
+.article .chat .them { align-self: flex-start; border-bottom-left-radius: 4px; }
+.chats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 20px 0 0; }
+.chats .chat { margin: 0; }
+
 /* 對照表 */
 .table-wrap { margin: 20px 0 0; overflow-x: auto; }
 .article table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.65; }
@@ -274,6 +284,7 @@ img { display: block; max-width: 100%; height: auto; }
   /* 標題只在標點後換行，標點之間的一段要放得進一行：手機上一行至少放 12 個字（內容寬度＝螢幕寬減兩邊 20px） */
   .article h1 { font-size: min(30px, calc((100vw - 40px) / 12)); }
   .article h3 { font-size: 18px; }
+  .chats { grid-template-columns: minmax(0, 1fr); }
   .article .cover, .feature-cover { border-radius: 20px; }
   .posts a { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 14px; }
   .posts h3 { font-size: 18px; }
