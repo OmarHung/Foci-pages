@@ -1,4 +1,4 @@
-// 文章（blog/<代號>/index.html）的結構化資料、文章列表與 sitemap，全部從文章頁面本身產生。
+// 文章（blog/<代號>/index.html）的結構化資料、文章列表、首頁的「最新文章」與 sitemap，全部從文章頁面本身產生。
 // 用法：node scripts/sync-blog.mjs　新增文章、改了標題／說明／日期／常見問題就跑一次，再一起提交。
 //
 // 每篇文章頁面要有：
@@ -21,10 +21,13 @@ const BLOG_DIR = path.join(ROOT, 'blog');
 const SITE = 'https://www.foci-app.com';
 const BLOG_URL = `${SITE}/blog/`;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+/** 首頁「最新文章」放幾篇（首頁版面是兩欄並排） */
+const HOME_POST_COUNT = 2;
 
 const MARKERS = {
   jsonLd: ['<!-- blog-jsonld:start -->', '<!-- blog-jsonld:end -->'],
   list: ['<!-- blog-list:start -->', '<!-- blog-list:end -->'],
+  home: ['<!-- home-posts:start -->', '<!-- home-posts:end -->'],
   sitemap: ['<!-- blog:start -->', '<!-- blog:end -->'],
 };
 
@@ -173,6 +176,20 @@ function listHtml(articles) {
   return `\n    ${blocks.join('\n    ')}\n    `;
 }
 
+/** 首頁最下方「最新文章」：最新幾篇的封面＋標題＋日期 */
+function homePostsHtml(articles) {
+  const items = articles.slice(0, HOME_POST_COUNT).map((a) => [
+    '          <li class="home-post" data-reveal>',
+    `            <a href="/blog/${a.slug}/">`,
+    `              <div class="thumb">${coverImg(a, 'loading="lazy"')}</div>`,
+    `              <h3>${titleHtml(a.title)}</h3>`,
+    `              <time datetime="${a.published}">${formatDate(a.published)}</time>`,
+    '            </a>',
+    '          </li>',
+  ].join('\n'));
+  return `\n${items.join('\n')}\n          `;
+}
+
 function sitemapXml(articles) {
   const newest = articles.reduce((max, a) => (a.modified > max ? a.modified : max), '');
   const entries = [
@@ -218,6 +235,9 @@ for (const article of articles) {
 }
 if (await updateFile(path.join(BLOG_DIR, 'index.html'), (page) => replaceBetween(page, ...MARKERS.list, listHtml(articles), 'blog/index.html'))) {
   changed.push('blog/index.html');
+}
+if (await updateFile(path.join(ROOT, 'index.html'), (page) => replaceBetween(page, ...MARKERS.home, homePostsHtml(articles), 'index.html'))) {
+  changed.push('index.html');
 }
 if (await updateFile(path.join(ROOT, 'sitemap.xml'), (xml) => replaceBetween(xml, ...MARKERS.sitemap, sitemapXml(articles), 'sitemap.xml'))) {
   changed.push('sitemap.xml');
