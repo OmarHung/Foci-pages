@@ -1,0 +1,167 @@
+// 文章（blog/<代號>/index.html）的結構化資料、文章列表與 sitemap，全部從文章頁面本身產生。
+// 用法：node scripts/sync-blog.mjs　新增文章、改了標題／說明／日期／常見問題就跑一次，再一起提交。
+//
+// 每篇文章頁面要有：
+//   <link rel="canonical" href="https://www.foci-app.com/blog/<代號>/" />
+//   <meta name="description" content="…" />、<meta property="og:image" content="…" />
+//   <h1>…</h1>
+//   <time class="published" datetime="YYYY-MM-DD">，改過內容再加 <time class="updated" datetime="YYYY-MM-DD">
+//   <!-- blog-jsonld:start --><!-- blog-jsonld:end -->（BlogPosting＋麵包屑＋常見問題寫在這中間）
+//   常見問題照首頁的格式：<details name="faq"><summary>問題</summary><div class="answer">答案</div></details>
+import { readFile, writeFile, readdir } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import { escapeHtml, extractFaq, faqEntities, jsonLdScript, replaceBetween, toPlainText } from './lib/page-text.mjs';
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const BLOG_DIR = path.join(ROOT, 'blog');
+const SITE = 'https://www.foci-app.com';
+const BLOG_URL = `${SITE}/blog/`;
+const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+const MARKERS = {
+  jsonLd: ['<!-- blog-jsonld:start -->', '<!-- blog-jsonld:end -->'],
+  list: ['<!-- blog-list:start -->', '<!-- blog-list:end -->'],
+  sitemap: ['<!-- blog:start -->', '<!-- blog:end -->'],
+};
+
+function pick(page, pattern, what, label) {
+  const match = page.match(pattern);
+  if (!match) throw new Error(`${label} 找不到 ${what}`);
+  return match[1].trim();
+}
+
+function pickDate(page, className, label, { required }) {
+  const match = page.match(new RegExp(`<time class="${className}" datetime="([^"]+)"`));
+  if (!match) {
+    if (required) throw new Error(`${label} 找不到 <time class="${className}">`);
+    return null;
+  }
+  if (!DATE_PATTERN.test(match[1])) throw new Error(`${label} 的 ${className} 日期格式要是 YYYY-MM-DD：${match[1]}`);
+  return match[1];
+}
+
+function readArticle(slug, page) {
+  const label = `blog/${slug}/index.html`;
+  const url = pick(page, /<link rel="canonical" href="([^"]+)"/, 'canonical', label);
+  if (url !== `${BLOG_URL}${slug}/`) throw new Error(`${label} 的 canonical 應該是 ${BLOG_URL}${slug}/，現在是 ${url}`);
+  const published = pickDate(page, 'published', label, { required: true });
+  const updated = pickDate(page, 'updated', label, { required: false });
+  return {
+    slug,
+    label,
+    url,
+    title: toPlainText(pick(page, /<h1[^>]*>([\s\S]*?)<\/h1>/, '<h1>', label)),
+    description: toPlainText(pick(page, /<meta name="description" content="([^"]+)"/, 'meta description', label)),
+    image: pick(page, /<meta property="og:image" content="([^"]+)"/, 'og:image', label),
+    published,
+    modified: updated ?? published,
+    faq: extractFaq(page, label),
+  };
+}
+
+function articleJsonLd(article) {
+  const graph = [
+    {
+      '@type': 'BlogPosting',
+      '@id': `${article.url}#article`,
+      headline: article.title,
+      description: article.description,
+      image: article.image,
+      datePublished: article.published,
+      dateModified: article.modified,
+      inLanguage: 'zh-Hant',
+      mainEntityOfPage: article.url,
+      author: { '@type': 'Organization', name: 'Foci 團隊', url: `${SITE}/` },
+      publisher: {
+        '@type': 'Organization',
+        name: 'Foci',
+        url: `${SITE}/`,
+        logo: { '@type': 'ImageObject', url: `${SITE}/assets/icon-180.png` },
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Foci', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: '文章', item: BLOG_URL },
+        { '@type': 'ListItem', position: 3, name: article.title, item: article.url },
+      ],
+    },
+  ];
+  if (article.faq.length > 0) {
+    graph.push({ '@type': 'FAQPage', '@id': `${article.url}#faq`, mainEntity: faqEntities(article.faq) });
+  }
+  return `\n${jsonLdScript({ '@context': 'https://schema.org', '@graph': graph })}\n  `;
+}
+
+function formatDate(date) {
+  const [year, month, day] = date.split('-').map(Number);
+  return `${year} 年 ${month} 月 ${day} 日`;
+}
+
+function listHtml(articles) {
+  const items = articles.map((a) => [
+    '      <li>',
+    `        <a href="/blog/${a.slug}/">`,
+    `          <h2>${escapeHtml(a.title)}</h2>`,
+    `          <p>${escapeHtml(a.description)}</p>`,
+    `          <time datetime="${a.published}">${formatDate(a.published)}</time>`,
+    '        </a>',
+    '      </li>',
+  ].join('\n'));
+  return `\n${items.join('\n')}\n      `;
+}
+
+function sitemapXml(articles) {
+  const newest = articles.reduce((max, a) => (a.modified > max ? a.modified : max), '');
+  const entries = [
+    { loc: BLOG_URL, lastmod: newest },
+    ...articles.map((a) => ({ loc: a.url, lastmod: a.modified })),
+  ];
+  const urls = entries.map(({ loc, lastmod }) => `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`);
+  return `\n${urls.join('\n')}\n  `;
+}
+
+async function updateFile(filePath, transform) {
+  const before = await readFile(filePath, 'utf8');
+  const after = transform(before);
+  if (after === before) return false;
+  await writeFile(filePath, after);
+  return true;
+}
+
+async function loadArticles() {
+  const entries = await readdir(BLOG_DIR, { withFileTypes: true });
+  const slugs = entries
+    .filter((entry) => entry.isDirectory() && existsSync(path.join(BLOG_DIR, entry.name, 'index.html')))
+    .map((entry) => entry.name);
+  const articles = [];
+  for (const slug of slugs) {
+    const page = await readFile(path.join(BLOG_DIR, slug, 'index.html'), 'utf8');
+    articles.push(readArticle(slug, page));
+  }
+  // 新的在前；同一天照代號排，結果才固定
+  return articles.sort((a, b) => b.published.localeCompare(a.published) || a.slug.localeCompare(b.slug));
+}
+
+const articles = await loadArticles();
+if (articles.length === 0) throw new Error('blog/ 底下沒有任何文章');
+
+const changed = [];
+for (const article of articles) {
+  const filePath = path.join(BLOG_DIR, article.slug, 'index.html');
+  const [start, end] = MARKERS.jsonLd;
+  if (await updateFile(filePath, (page) => replaceBetween(page, start, end, articleJsonLd(article), article.label))) {
+    changed.push(article.label);
+  }
+}
+if (await updateFile(path.join(BLOG_DIR, 'index.html'), (page) => replaceBetween(page, ...MARKERS.list, listHtml(articles), 'blog/index.html'))) {
+  changed.push('blog/index.html');
+}
+if (await updateFile(path.join(ROOT, 'sitemap.xml'), (xml) => replaceBetween(xml, ...MARKERS.sitemap, sitemapXml(articles), 'sitemap.xml'))) {
+  changed.push('sitemap.xml');
+}
+
+console.log(`文章 ${articles.length} 篇；${changed.length > 0 ? `已更新：${changed.join('、')}` : '全部已是最新'}`);
