@@ -3,7 +3,9 @@
 //
 // 每篇文章頁面要有：
 //   <link rel="canonical" href="https://www.foci-app.com/blog/<代號>/" />
-//   <meta name="description" content="…" />、<meta property="og:image" content="…" />
+//   <meta name="description" content="…" />
+//   <meta property="og:image" content="https://www.foci-app.com/assets/blog/<代號>.jpg" />＋og:image:width／height（封面，列表也用這張；
+//     產生方式見 ~/Developer/foci-store-shots/blog-cover.cjs）
 //   <h1>…</h1>
 //   <time class="published" datetime="YYYY-MM-DD">，改過內容再加 <time class="updated" datetime="YYYY-MM-DD">
 //   <!-- blog-jsonld:start --><!-- blog-jsonld:end -->（BlogPosting＋麵包屑＋常見問題寫在這中間）
@@ -48,13 +50,20 @@ function readArticle(slug, page) {
   if (url !== `${BLOG_URL}${slug}/`) throw new Error(`${label} 的 canonical 應該是 ${BLOG_URL}${slug}/，現在是 ${url}`);
   const published = pickDate(page, 'published', label, { required: true });
   const updated = pickDate(page, 'updated', label, { required: false });
+  const image = pick(page, /<meta property="og:image" content="([^"]+)"/, 'og:image', label);
+  if (!image.startsWith(`${SITE}/`)) throw new Error(`${label} 的 og:image 要放在官網上：${image}`);
+  const cover = image.slice(SITE.length);
+  if (!existsSync(path.join(ROOT, cover))) throw new Error(`${label} 的封面不存在：${cover}`);
   return {
     slug,
     label,
     url,
     title: toPlainText(pick(page, /<h1[^>]*>([\s\S]*?)<\/h1>/, '<h1>', label)),
     description: toPlainText(pick(page, /<meta name="description" content="([^"]+)"/, 'meta description', label)),
-    image: pick(page, /<meta property="og:image" content="([^"]+)"/, 'og:image', label),
+    image,
+    cover,
+    coverWidth: Number(pick(page, /<meta property="og:image:width" content="(\d+)"/, 'og:image:width', label)),
+    coverHeight: Number(pick(page, /<meta property="og:image:height" content="(\d+)"/, 'og:image:height', label)),
     published,
     modified: updated ?? published,
     faq: extractFaq(page, label),
@@ -101,17 +110,58 @@ function formatDate(date) {
   return `${year} 年 ${month} 月 ${day} 日`;
 }
 
-function listHtml(articles) {
-  const items = articles.map((a) => [
-    '      <li>',
-    `        <a href="/blog/${a.slug}/">`,
-    `          <h2>${escapeHtml(a.title)}</h2>`,
-    `          <p>${escapeHtml(a.description)}</p>`,
-    `          <time datetime="${a.published}">${formatDate(a.published)}</time>`,
+function coverImg(article, extra) {
+  return `<img src="${article.cover}" width="${article.coverWidth}" height="${article.coverHeight}" alt="" ${extra} />`;
+}
+
+/** 最新一篇：大封面＋標題、說明 */
+function featureHtml(article) {
+  return [
+    '<section class="feature" aria-labelledby="feature-title">',
+    '      <div class="grid">',
+    `        <a class="feature-link" href="/blog/${article.slug}/">`,
+    `          <div class="feature-cover" data-reveal>${coverImg(article, 'fetchpriority="high"')}</div>`,
+    '          <div class="feature-text" data-reveal>',
+    `            <h2 id="feature-title">${escapeHtml(article.title)}</h2>`,
+    `            <p>${escapeHtml(article.description)}</p>`,
+    `            <p class="feature-meta"><time datetime="${article.published}">${formatDate(article.published)}</time><span class="more text-link">閱讀全文</span></p>`,
+    '          </div>',
     '        </a>',
-    '      </li>',
+    '      </div>',
+    '    </section>',
+  ].join('\n');
+}
+
+/** 其他文章：小封面＋標題，只有兩篇以上才有 */
+function archiveHtml(articles) {
+  const items = articles.map((a) => [
+    '          <li data-reveal>',
+    `            <a href="/blog/${a.slug}/">`,
+    `              <div class="thumb">${coverImg(a, 'loading="lazy"')}</div>`,
+    '              <div>',
+    `                <h3>${escapeHtml(a.title)}</h3>`,
+    `                <time datetime="${a.published}">${formatDate(a.published)}</time>`,
+    '              </div>',
+    '            </a>',
+    '          </li>',
   ].join('\n'));
-  return `\n${items.join('\n')}\n      `;
+  return [
+    '<section class="archive" aria-labelledby="archive-title">',
+    '      <div class="grid">',
+    '        <h2 id="archive-title" data-reveal>更多文章</h2>',
+    '        <ul class="posts">',
+    ...items,
+    '        </ul>',
+    '      </div>',
+    '    </section>',
+  ].join('\n');
+}
+
+function listHtml(articles) {
+  const [newest, ...rest] = articles;
+  const blocks = [featureHtml(newest)];
+  if (rest.length > 0) blocks.push(archiveHtml(rest));
+  return `\n    ${blocks.join('\n    ')}\n    `;
 }
 
 function sitemapXml(articles) {

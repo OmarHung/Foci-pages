@@ -12,9 +12,10 @@
   <meta property="og:title" content="交友圈是什麼意思？出社會後怎麼擴大交友圈" />
   <meta property="og:description" content="「交友圈乾淨」是什麼意思、為什麼出社會後朋友變少，以及 6 個真的有用的擴大交友圈方法。" />
   <meta property="og:url" content="https://www.foci-app.com/blog/social-circle/" />
-  <meta property="og:image" content="https://www.foci-app.com/assets/og/foci-og.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta property="og:image" content="https://www.foci-app.com/assets/blog/social-circle.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="840" />
+  <meta property="og:image:alt" content="登山健行、精品咖啡、桌遊愛好三個交友圈疊在一起，「你」在交集裡" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#FAFAF9" />
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png" />
@@ -23,6 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/blog.css" />
+  <script src="/assets/blog.js" defer></script>
   <!-- blog-jsonld:start -->
   <script type="application/ld+json">
 {
@@ -33,7 +35,7 @@
       "@id": "https://www.foci-app.com/blog/social-circle/#article",
       "headline": "交友圈是什麼意思？出社會後，怎麼擴大交友圈",
       "description": "交友圈指的是你平常會往來的那些人。這篇說明交友圈的意思、「交友圈乾淨」的兩種用法，以及出社會後交友圈變小的原因和 6 個擴大交友圈的做法。",
-      "image": "https://www.foci-app.com/assets/og/foci-og.jpg",
+      "image": "https://www.foci-app.com/assets/blog/social-circle.jpg",
       "datePublished": "2026-12-24",
       "dateModified": "2026-12-24",
       "inLanguage": "zh-Hant",
@@ -128,6 +130,8 @@
   <!-- blog-jsonld:end -->
 </head>
 <body>
+  <a class="skip" href="#main">跳到主要內容</a>
+
   <header class="bar">
     <a class="brand" href="/" aria-label="Foci 首頁">
       <svg viewBox="116 56 232 150" aria-hidden="true">
@@ -137,13 +141,18 @@
       </svg>
       <span>Foci</span>
     </a>
-    <nav aria-label="主選單">
-      <a class="nav-text" href="/blog/">文章</a>
-      <a class="btn" href="/download/?ct=blog-social-circle">下載 App</a>
+    <nav class="nav" aria-label="主選單">
+      <a href="/#circles">交友圈</a>
+      <a class="opt" href="/#how">怎麼用</a>
+      <a class="opt" href="/#safety">安心設計</a>
+      <a href="/#plans">方案</a>
+      <a href="/#faq">常見問題</a>
+      <a href="/blog/">文章</a>
+      <a class="btn btn-sm" href="/download/?ct=blog-social-circle">下載 App</a>
     </nav>
   </header>
 
-  <main class="article">
+  <main class="article" id="main">
     <article>
       <ol class="crumbs">
         <li><a href="/">Foci</a></li>
@@ -152,6 +161,7 @@
       </ol>
       <h1>交友圈是什麼意思？出社會後，怎麼擴大交友圈</h1>
       <p class="meta">Foci 團隊 ・ <time class="published" datetime="2026-12-24">2026 年 12 月 24 日</time></p>
+      <figure class="cover"><img src="/assets/blog/social-circle.jpg" width="1600" height="840" alt="登山健行、精品咖啡、桌遊愛好三個交友圈疊在一起，「你」在交集裡" fetchpriority="high" /></figure>
 
       <p class="lead">「交友圈」就是你平常會往來、會聯絡的那些人。學生時代它幾乎是自己長出來的，出社會之後，卻常常只剩同事和幾個老朋友。這篇先說清楚交友圈是什麼意思、大家常說的「交友圈乾淨」指的是什麼，再整理出社會後真正有用的擴大交友圈方法。</p>
 
@@ -263,8 +273,14 @@
   </main>
 
   <footer class="foot">
-    <p>© 2026 Foci ・ 以交友圈為核心的交友 App</p>
-    <p><a href="/blog/">文章</a> ・ <a href="/support/">支援中心</a> ・ <a href="/privacy/">隱私權政策</a></p>
+    <p>Foci ・ 以交友圈為核心的交友 App</p>
+    <nav aria-label="頁尾連結">
+      <a href="/blog/">文章</a>
+      <a href="/support/">支援中心</a>
+      <a href="/terms/">使用條款</a>
+      <a href="mailto:support@foci-app.com">聯絡我們</a>
+    </nav>
+    <p class="right">© 2026 Foci ・ <a href="/privacy/">隱私權政策</a></p>
   </footer>
 </body>
 </html>

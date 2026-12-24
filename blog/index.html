@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>文章｜Foci 交友圈</title>
-  <meta name="description" content="Foci 團隊整理的交友心得：交友圈、聊天、約會與安全。" />
+  <meta name="description" content="Foci 團隊整理的交友心得：交友圈、聊天、約會與安全，每篇都附上能直接照做的方法。" />
   <link rel="canonical" href="https://www.foci-app.com/blog/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Foci" />
@@ -23,8 +23,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/blog.css" />
+  <script src="/assets/blog.js" defer></script>
 </head>
 <body>
+  <a class="skip" href="#main">跳到主要內容</a>
+
   <header class="bar">
     <a class="brand" href="/" aria-label="Foci 首頁">
       <svg viewBox="116 56 232 150" aria-hidden="true">
@@ -34,31 +37,82 @@
       </svg>
       <span>Foci</span>
     </a>
-    <nav aria-label="主選單">
-      <a class="btn" href="/download/?ct=blog">下載 App</a>
+    <nav class="nav" aria-label="主選單">
+      <a href="/#circles">交友圈</a>
+      <a class="opt" href="/#how">怎麼用</a>
+      <a class="opt" href="/#safety">安心設計</a>
+      <a href="/#plans">方案</a>
+      <a href="/#faq">常見問題</a>
+      <a href="/blog/" aria-current="page">文章</a>
+      <a class="btn btn-sm" href="/download/?ct=blog">下載 App</a>
     </nav>
   </header>
 
-  <main>
-    <div class="list-head">
-      <h1>文章</h1>
-      <p>交友圈、聊天、約會和安全，Foci 團隊整理的實用心得。</p>
-    </div>
-    <!-- 文章清單由 scripts/sync-blog.mjs 產生，不要手改 -->
-    <ul class="posts"><!-- blog-list:start -->
-      <li>
-        <a href="/blog/social-circle/">
-          <h2>交友圈是什麼意思？出社會後，怎麼擴大交友圈</h2>
-          <p>交友圈指的是你平常會往來的那些人。這篇說明交友圈的意思、「交友圈乾淨」的兩種用法，以及出社會後交友圈變小的原因和 6 個擴大交友圈的做法。</p>
-          <time datetime="2026-12-24">2026 年 12 月 24 日</time>
+  <main id="main">
+    <section class="blog-hero" aria-labelledby="blog-title">
+      <div class="grid">
+        <h1 id="blog-title" data-reveal>文章</h1>
+        <p class="blog-lead" data-reveal>交友圈、聊天、約會和安全。Foci 團隊整理的心得，每篇都附上能直接照做的方法。</p>
+      </div>
+    </section>
+
+    <!-- 最新一篇與其他文章由 scripts/sync-blog.mjs 產生，不要手改 -->
+    <!-- blog-list:start -->
+    <section class="feature" aria-labelledby="feature-title">
+      <div class="grid">
+        <a class="feature-link" href="/blog/social-circle/">
+          <div class="feature-cover" data-reveal><img src="/assets/blog/social-circle.jpg" width="1600" height="840" alt="" fetchpriority="high" /></div>
+          <div class="feature-text" data-reveal>
+            <h2 id="feature-title">交友圈是什麼意思？出社會後，怎麼擴大交友圈</h2>
+            <p>交友圈指的是你平常會往來的那些人。這篇說明交友圈的意思、「交友圈乾淨」的兩種用法，以及出社會後交友圈變小的原因和 6 個擴大交友圈的做法。</p>
+            <p class="feature-meta"><time datetime="2026-12-24">2026 年 12 月 24 日</time><span class="more text-link">閱讀全文</span></p>
+          </div>
         </a>
-      </li>
-      <!-- blog-list:end --></ul>
+      </div>
+    </section>
+    <!-- blog-list:end -->
+
+    <section class="band" aria-labelledby="band-title">
+      <div class="grid">
+        <div class="band-copy">
+          <h2 id="band-title" data-reveal><span>先加入交友圈，</span><span>再開始配對</span></h2>
+          <p data-reveal>Foci 是以交友圈為核心的交友 App。加入登山、咖啡、同行業或你住的那一區，和同圈的人聊天、配對；也可以先不看照片，和一個人交換日記。</p>
+          <div class="band-actions" data-reveal>
+            <a class="btn" href="https://apps.apple.com/app/apple-store/id6781652664?pt=129044546&amp;ct=blog&amp;mt=8">
+              <svg viewBox="4.4 3.25 14.4 17.65" aria-hidden="true" fill="currentColor"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.75 2.2 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.66-2.14.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.31-.89-2.32-3.55zM14.18 6.13c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.93 2.69.98.08 1.98-.5 2.59-1.23z"/></svg>
+              在 App Store 下載
+            </a>
+            <a class="btn" href="https://play.google.com/store/apps/details?id=com.fociapp.foci&amp;referrer=utm_source%3Dwebsite%26utm_campaign%3Dblog">
+              <svg viewBox="1.12 -0.1 21.75 24.2" aria-hidden="true" fill="currentColor"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>
+              在 Google Play 下載
+            </a>
+          </div>
+        </div>
+        <!-- 交集圖：和首頁首屏同一張（電影同好、登山健行、精品咖啡，你在中間） -->
+        <figure class="band-venn" data-reveal>
+          <div class="venn" role="img" aria-label="電影同好、登山健行、精品咖啡三個交友圈疊在一起，你在交集裡">
+            <span class="v-disc" style="left:19.274%;top:7.194%;width:37.989%"><span class="v-ring"><img src="/assets/circles/film.jpg" width="520" height="520" alt="" loading="lazy" /></span></span>
+            <span class="v-disc" style="left:42.737%;top:7.194%;width:37.989%"><span class="v-ring"><img src="/assets/circles/hiking.jpg" width="520" height="520" alt="" loading="lazy" /></span></span>
+            <span class="v-disc" style="left:30.989%;top:33.094%;width:37.989%"><span class="v-ring"><img src="/assets/circles/coffee.jpg" width="520" height="520" alt="" loading="lazy" /></span></span>
+            <span class="v-you" style="left:41.341%;top:29.137%;width:17.318%" aria-hidden="true">你</span>
+            <span class="v-label" style="left:0%;top:14.388%" aria-hidden="true">電影同好<small>院線、影展</small></span>
+            <span class="v-label" style="right:0%;top:14.388%" aria-hidden="true">登山健行<small>郊山到百岳</small></span>
+            <span class="v-label center" style="left:50%;top:83.453%" aria-hidden="true">精品咖啡<small>手沖、跑店</small></span>
+          </div>
+        </figure>
+      </div>
+    </section>
   </main>
 
   <footer class="foot">
-    <p>© 2026 Foci ・ 以交友圈為核心的交友 App</p>
-    <p><a href="/support/">支援中心</a> ・ <a href="/privacy/">隱私權政策</a></p>
+    <p>Foci ・ 以交友圈為核心的交友 App</p>
+    <nav aria-label="頁尾連結">
+      <a href="/blog/">文章</a>
+      <a href="/support/">支援中心</a>
+      <a href="/terms/">使用條款</a>
+      <a href="mailto:support@foci-app.com">聯絡我們</a>
+    </nav>
+    <p class="right">© 2026 Foci ・ <a href="/privacy/">隱私權政策</a></p>
   </footer>
 </body>
 </html>
