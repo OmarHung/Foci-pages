@@ -7,7 +7,8 @@
 //   <meta property="og:image" content="https://www.foci-app.com/assets/blog/<代號>.jpg" />＋og:image:width／height（封面，列表也用這張；
 //     產生方式見 ~/Developer/foci-store-shots/blog-cover.cjs）
 //   <h1>…</h1>
-//   <time class="published" datetime="YYYY-MM-DD">，改過內容再加 <time class="updated" datetime="YYYY-MM-DD">
+//   <time class="published" datetime="YYYY-MM-DDTHH:MM+08:00">，改過內容再加 <time class="updated" datetime="…">
+//     （頁面只顯示日期；時間用來排同一天發的文章，也寫進結構化資料。只寫 YYYY-MM-DD 也可以，當成那天 00:00）
 //   <!-- blog-jsonld:start --><!-- blog-jsonld:end -->（BlogPosting＋麵包屑＋常見問題寫在這中間）
 //   常見問題照首頁的格式：<details name="faq"><summary>問題</summary><div class="answer">答案</div></details>
 import { readFile, writeFile, readdir } from 'node:fs/promises';
@@ -20,7 +21,8 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BLOG_DIR = path.join(ROOT, 'blog');
 const SITE = 'https://www.foci-app.com';
 const BLOG_URL = `${SITE}/blog/`;
-const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+/** 台灣時間：日期，或日期＋時間（固定 +08:00） */
+const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}\+08:00)?$/;
 /** 首頁「最新文章」放幾篇（首頁版面是兩欄並排） */
 const HOME_POST_COUNT = 2;
 
@@ -43,8 +45,15 @@ function pickDate(page, className, label, { required }) {
     if (required) throw new Error(`${label} 找不到 <time class="${className}">`);
     return null;
   }
-  if (!DATE_PATTERN.test(match[1])) throw new Error(`${label} 的 ${className} 日期格式要是 YYYY-MM-DD：${match[1]}`);
+  if (!DATE_PATTERN.test(match[1])) {
+    throw new Error(`${label} 的 ${className} 日期格式要是 YYYY-MM-DDTHH:MM+08:00 或 YYYY-MM-DD：${match[1]}`);
+  }
   return match[1];
+}
+
+/** 比較先後用的毫秒數；只有日期的當成那天台灣時間 00:00 */
+function timeOf(date) {
+  return Date.parse(date.length === 10 ? `${date}T00:00+08:00` : date);
 }
 
 function readArticle(slug, page) {
@@ -109,7 +118,7 @@ function articleJsonLd(article) {
 }
 
 function formatDate(date) {
-  const [year, month, day] = date.split('-').map(Number);
+  const [year, month, day] = date.slice(0, 10).split('-').map(Number);
   return `${year} 年 ${month} 月 ${day} 日`;
 }
 
@@ -191,7 +200,7 @@ function homePostsHtml(articles) {
 }
 
 function sitemapXml(articles) {
-  const newest = articles.reduce((max, a) => (a.modified > max ? a.modified : max), '');
+  const newest = articles.reduce((max, a) => (timeOf(a.modified) > timeOf(max) ? a.modified : max), articles[0].modified);
   const entries = [
     { loc: BLOG_URL, lastmod: newest },
     ...articles.map((a) => ({ loc: a.url, lastmod: a.modified })),
@@ -218,8 +227,8 @@ async function loadArticles() {
     const page = await readFile(path.join(BLOG_DIR, slug, 'index.html'), 'utf8');
     articles.push(readArticle(slug, page));
   }
-  // 新的在前；同一天照代號排，結果才固定
-  return articles.sort((a, b) => b.published.localeCompare(a.published) || a.slug.localeCompare(b.slug));
+  // 新的在前；同一時間照代號排，結果才固定
+  return articles.sort((a, b) => timeOf(b.published) - timeOf(a.published) || a.slug.localeCompare(b.slug));
 }
 
 const articles = await loadArticles();
