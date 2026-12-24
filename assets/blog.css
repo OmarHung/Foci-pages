@@ -271,6 +271,8 @@ img { display: block; max-width: 100%; height: auto; }
 @media (max-width: 560px) {
   body, .article { font-size: 16.5px; }
   .lead { font-size: 18px; }
+  /* 標題只在標點後換行，標點之間的一段要放得進一行：手機上一行至少放 12 個字（內容寬度＝螢幕寬減兩邊 20px） */
+  .article h1 { font-size: min(30px, calc((100vw - 40px) / 12)); }
   .article h3 { font-size: 18px; }
   .article .cover, .feature-cover { border-radius: 20px; }
   .posts a { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 14px; }

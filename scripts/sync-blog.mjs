@@ -110,9 +110,13 @@ function formatDate(date) {
   return `${year} 年 ${month} 月 ${day} 日`;
 }
 
-/** 標題文字：跳脫後在中文標點後面加 <wbr>，標題設了 word-break: keep-all，只會在這些地方換行 */
+/**
+ * 標題文字：標題設了 word-break: keep-all，只在空格和 <wbr> 換行。
+ * 空格換成 &nbsp;（「5 種」不會斷成「5／種」），中文標點後面加 <wbr>，所以只在標點後換行。
+ * 文章頁的 <h1> 手寫，照同樣的規則寫。
+ */
 function titleHtml(title) {
-  return escapeHtml(title).replace(/([？，：、！；])/g, '$1<wbr>');
+  return escapeHtml(title).replaceAll(' ', '&nbsp;').replace(/([？，：、！；])/g, '$1<wbr>');
 }
 
 function coverImg(article, extra) {
