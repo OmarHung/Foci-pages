@@ -212,6 +212,7 @@ img { display: block; max-width: 100%; height: auto; }
 .article table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.65; }
 .article th, .article td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; color: var(--ink2); }
 .article th { color: var(--ink); font-weight: 600; background: var(--surface); }
+.article tbody th { white-space: nowrap; } /* 列標題（第一欄）：手機上不要把兩三個字拆成直的 */
 
 /* 常見問題：每題一塊淺底，不用分隔線 */
 .faq { display: grid; gap: 8px; margin: 16px 0 0; }
