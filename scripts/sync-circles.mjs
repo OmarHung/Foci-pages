@@ -20,10 +20,11 @@ const GROUPS = [
   { key: 'interest', title: '興趣圈' },
   { key: 'identity', title: '身份圈' },
   { key: 'region', title: '地區圈' },
+  { key: 'relationship', title: '感情圈' },
   { key: 'gate', title: '有加入條件' },
 ];
-// 四個分類並排，一欄一類
-const COLUMNS = [['interest'], ['identity'], ['region'], ['gate']];
+// 四欄並排；圈數少的「感情」和「地區」放同一欄
+const COLUMNS = [['interest'], ['identity'], ['region', 'relationship'], ['gate']];
 const GENDER_LABEL = { female: '女性', male: '男性', other: '其他' };
 
 function escapeHtml(text) {
@@ -53,7 +54,8 @@ function gateLabel(circle) {
 function groupCircles(circles) {
   const groups = Object.fromEntries(GROUPS.map((g) => [g.key, []]));
   for (const circle of [...circles].sort((a, b) => collator.compare(a.name, b.name))) {
-    groups[isGated(circle) ? 'gate' : circle.category].push(circle);
+    // 還不認得的分類略過，不讓整份清單寫不出來
+    groups[isGated(circle) ? 'gate' : circle.category]?.push(circle);
   }
   return groups;
 }
@@ -91,13 +93,14 @@ function renderSection(circles) {
   const columns = COLUMNS.map(
     (keys) => `
         <div class="circle-col" data-reveal>${keys
+          .filter((key) => groups[key].length > 0)
           .map((key) => renderGroup(GROUPS.find((g) => g.key === key), groups[key]))
           .join('\n')}
         </div>`,
   ).join('\n');
   return `<div class="circles-head" data-reveal>
           <h2 id="circles-title">目前開放的 ${circles.length} 個交友圈</h2>
-          <p>興趣、身份、地區三類，另有 ${gatedCount} 個設了加入條件的圈。免費版可以同時加入 3 個，VIP 8 個，VIP+ 不限。</p>
+          <p>${groups.relationship.length > 0 ? '興趣、身份、地區、感情四類' : '興趣、身份、地區三類'}，另有 ${gatedCount} 個設了加入條件的圈。免費版可以同時加入 3 個，VIP 8 個，VIP+ 不限。</p>
           <a class="text-link" href="#plans">比較三種方案</a>
         </div>
 ${columns}
